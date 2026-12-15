@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>File Download Manager — Fast Multi-Thread & Video/Audio Downloader</title>
+  <meta name="description" content="Download files, 4K videos, trimmed video clips, audio tracks, and torrents at maximum speed with Browser & Premiere Pro extensions." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-logo" title="Placeholder Logo — Replace with your own">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/>
+          </svg>
+        </span>
+        <span>File Download Manager</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#trim-demo">Clip Trimmer</a>
+        <a href="#extension">Browser Extension</a>
+        <a href="#premiere">Premiere Pro</a>
+        <a href="help/">Tutorials &amp; Help</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#donate">Support</a>
+      </nav>
+      <a href="https://github.com/filedownloadmanager/file-download-manager/releases" class="btn btn-primary">Download Now</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero container">
+      <span class="pill">⚡ Multi-Threaded Engine • Built-in yt-dlp, gallery-dl &amp; FFmpeg</span>
+      <h1>Download Everything Faster.<br /><span class="grad-text">Trim, Capture &amp; Edit Instantly.</span></h1>
+      <p>
+        A lightweight, ultra-fast download manager with dynamic segment splitting, one-click browser video &amp; audio capture,
+        live In/Out video trimming, and direct Adobe Premiere Pro integration.
+      </p>
+      <div class="hero-actions">
+        <a href="https://github.com/filedownloadmanager/file-download-manager/releases" class="btn btn-primary">Download for Windows (x64)</a>
+        <a href="#extension" class="btn btn-glass">Get Browser Extension</a>
+        <a href="help/" class="btn btn-glass">Read Tutorials</a>
+      </div>
+    </section>
+
+    <!-- Ad Slot 1 (Ready for Google AdSense / Sponsor) -->
+    <div class="container">
+      <div class="ad-slot">
+        <!-- Replace this block with your Google AdSense <ins class="adsbygoogle"> snippet -->
+        Sponsored Ad Slot (728×90 / Responsive) — Ready for Google AdSense
+      </div>
+    </div>
+
+    <!-- Features -->
+    <section id="features" class="container">
+      <div class="section-head">
+        <h2>Engineered for Speed &amp; Creators</h2>
+        <p>Everything you need to grab files, streams, music, and social media clips without bloat.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">🚀</div>
+          <h3>16x Dynamic Acceleration</h3>
+          <p>Splits files dynamically across parallel connections with work-stealing so slow servers never bottleneck your speed.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🎬</div>
+          <h3>4K Video, HLS &amp; DASH</h3>
+          <p>Powered by yt-dlp, gallery-dl, and FFmpeg with automatic audio/video merging, HDR codec options, and subtitles.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🎵</div>
+          <h3>Universal Audio Capture</h3>
+          <p>Detects playing music and sound effects on Pixabay, Epidemic Sound, and streaming players with a floating download bar.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">✂️</div>
+          <h3>Download Part (In / Out)</h3>
+          <p>Need only 20 seconds of a 1-hour video? Drag the In/Out range slider or type exact timestamps to download only that clip.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔄</div>
+          <h3>Auto Tool Updater</h3>
+          <p>Automatically checks for newer yt-dlp, gallery-dl, and FFmpeg releases in the background with one-click safe updates.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🧲</div>
+          <h3>Torrents &amp; Smart Queues</h3>
+          <p>Built-in BitTorrent support, scheduled queues, speed limiter, and automatic category sorting.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Video Trim Demo -->
+    <section id="trim-demo" class="container">
+      <div class="section-head">
+        <h2>Try the <span class="grad-text">Part of Video (In / Out)</span> Trimmer</h2>
+        <p>Drag the handles below to preview how File Download Manager lets you download only the exact segment you need.</p>
+      </div>
+      <div class="demo-box">
+        <div class="demo-screen">
+          <div class="demo-wave"></div>
+          <div class="demo-overlay">
+            <div style="font-size:0.85rem;color:#93c5fd;margin-bottom:4px;">LIVE CLIP PREVIEW</div>
+            <div id="demoScreenTime" style="font-size:1.2rem;font-weight:700;">Selected Clip: 00:15 → 00:45 (00:30)</div>
+          </div>
+        </div>
+        <div class="range-wrap">
+          <div class="range-track"></div>
+          <div id="trimFill" class="range-fill"></div>
+          <input id="trimIn" type="range" min="0" max="180" value="15" />
+          <input id="trimOut" type="range" min="0" max="180" value="45" />
+        </div>
+        <div class="trim-controls">
+          <div class="time-pills">
+            <span>From: <span id="trimFrom" class="time-pill">00:15</span></span>
+            <span>To: <span id="trimTo" class="time-pill">00:45</span></span>
+            <span>Duration: <span id="trimDur" class="time-pill">00:30</span></span>
+          </div>
+          <button id="demoDownloadClip" class="btn btn-primary" type="button">Download Selected Part</button>
+        </div>
+        <div id="demoStatus" style="margin-top:12px;color:var(--success);font-size:0.9rem;font-weight:600;"></div>
+      </div>
+    </section>
+
+    <!-- Browser Extension & Premiere Pro -->
+    <section id="extension" class="container">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-icon">🌐</div>
+          <h3>Browser Extension (Chrome, Edge, Brave, Firefox)</h3>
+          <p style="margin-bottom:14px;">
+            Captures file downloads automatically, adds a floating <strong>Download this video</strong> button on YouTube, Facebook Feed/Reels, and Instagram,
+            and detects playing audio tracks with a clean <strong>Download Audio</strong> bar.
+          </p>
+          <ul style="color:var(--muted);font-size:0.9rem;padding-left:18px;margin-bottom:18px;">
+            <li>Right-click any link, image, or page to batch-import links</li>
+            <li>Passes browser cookies &amp; Referer securely to File Download Manager</li>
+            <li>Quick-open the Video Dialog to pick quality or trim In/Out</li>
+          </ul>
+          <a href="help/browser-help.html" class="btn btn-glass">Install &amp; Setup Guide →</a>
+        </div>
+
+        <div id="premiere" class="card">
+          <div class="card-icon">🎞️</div>
+          <h3>Adobe Premiere Pro Extension <span class="badge-soon">After Effects Coming Soon</span></h3>
+          <p style="margin-bottom:14px;">
+            Built specifically for video editors! Paste any URL right inside Premiere Pro, select quality &amp; In/Out timestamps,
+            and import the downloaded clip straight into your project bin &amp; timeline.
+          </p>
+          <ul style="color:var(--muted);font-size:0.9rem;padding-left:18px;margin-bottom:18px;">
+            <li>Zero-friction YouTube / Social clip import into Premiere Pro</li>
+            <li>Frame-accurate trim range before downloading</li>
+            <li>Adobe After Effects CEP panel currently in development</li>
+          </ul>
+          <a href="help/video.html" class="btn btn-glass">See Video Workflow →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews" class="container">
+      <div class="section-head">
+        <h2>User Reviews &amp; Ratings</h2>
+        <p>See what creators and power users say—or leave your own rating below.</p>
+      </div>
+      <div id="reviewsGrid" class="grid-3" style="margin-bottom:26px;">
+        <div class="card">
+          <div class="stars">★★★★★</div>
+          <h3>Youssef M.</h3>
+          <p>“The In/Out clip trimmer and Premiere Pro extension save me hours every week when grabbing B-roll.”</p>
+        </div>
+        <div class="card">
+          <div class="stars">★★★★★</div>
+          <h3>Sarah K.</h3>
+          <p>“Finally a modern download manager that catches audio tracks on music sites and handles Facebook videos cleanly.”</p>
+        </div>
+        <div class="card">
+          <div class="stars">★★★★★</div>
+          <h3>Karim B.</h3>
+          <p>“Super fast multi-threaded downloads and the automatic yt-dlp / gallery-dl updater works effortlessly.”</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Leave a Review -->
+        <div class="card">
+          <h3 style="margin-bottom:12px;">Leave a Review</h3>
+          <form id="reviewForm">
+            <div class="form-group">
+              <input id="revName" type="text" placeholder="Your name" required />
+            </div>
+            <div class="form-group">
+              <select id="revStars">
+                <option value="5">★★★★★ (5/5)</option>
+                <option value="4">★★★★☆ (4/5)</option>
+                <option value="3">★★★☆☆ (3/5)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <textarea id="revText" rows="3" placeholder="Share your experience..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Post Review</button>
+          </form>
+        </div>
+
+        <!-- Suggestions / Feedback -->
+        <div class="card" id="feedback">
+          <h3 style="margin-bottom:12px;">Send a Suggestion or Bug Report</h3>
+          <form id="suggestionForm">
+            <div class="form-group">
+              <input id="sugTitle" type="text" placeholder="Feature idea or topic" required />
+            </div>
+            <div class="form-group">
+              <textarea id="sugBody" rows="4" placeholder="Describe your suggestion..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-glass">Submit via GitHub →</button>
+            <div id="sugStatus" style="margin-top:8px;color:var(--accent-3);font-size:0.85rem;"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Donation -->
+    <section id="donate" class="container">
+      <div class="card" style="text-align:center;background:linear-gradient(135deg, rgba(59,130,246,0.14), rgba(139,92,246,0.14));">
+        <h2 style="margin-bottom:10px;">Support File Download Manager ❤️</h2>
+        <p style="max-width:600px;margin:0 auto 22px;color:var(--muted);">
+          File Download Manager is free and actively maintained. If it saves you time, consider supporting future updates (like the After Effects extension!).
+        </p>
+        <div class="hero-actions" style="margin-bottom:0;">
+          <a href="#donate" class="btn btn-primary">☕ Buy Me a Coffee</a>
+          <a href="#donate" class="btn btn-glass">💳 Donate via PayPal</a>
+          <a href="https://github.com/sponsors/filedownloadmanager" class="btn btn-glass">★ GitHub Sponsors</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 File Download Manager. Built with Rust &amp; Love.</span>
+      <div style="display:flex;gap:18px;">
+        <a href="help/">Tutorials</a>
+        <a href="#extension">Extension</a>
+        <a href="#feedback">Suggestions</a>
+        <a href="https://github.com/filedownloadmanager">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
