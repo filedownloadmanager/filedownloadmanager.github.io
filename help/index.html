@@ -3,63 +3,189 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tutorials &amp; Help — File Download Manager</title>
+  <title>Tutorials &amp; Interactive Guide — File Download Manager</title>
+  <link rel="icon" href="../favicon-dark.ico" />
   <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .walkthrough {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-bottom: 42px;
+    }
+    .mock-win {
+      background: var(--demo-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--glass-highlight), 0 18px 40px rgba(0, 0, 0, 0.25);
+    }
+    .mock-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid var(--card-border);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .mock-body { padding: 18px; }
+    .dl-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--card-border);
+      margin-bottom: 10px;
+      font-size: 0.84rem;
+    }
+    .dl-top { display: flex; justify-content: space-between; font-weight: 600; }
+    .prog-track {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(128, 140, 168, 0.22);
+      overflow: hidden;
+    }
+    .prog-bar {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0071e3, #06b6d4);
+      animation: pulseLoad 3.6s ease-in-out infinite;
+    }
+    @keyframes pulseLoad {
+      0% { width: 18%; }
+      65% { width: 92%; }
+      100% { width: 100%; }
+    }
+    .clip-anim {
+      position: relative;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(128, 140, 168, 0.24);
+      margin: 14px 0;
+    }
+    .clip-sel {
+      position: absolute;
+      top: 0; bottom: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0071e3, #38bdf8);
+      animation: slideTrim 4s ease-in-out infinite alternate;
+    }
+    @keyframes slideTrim {
+      0% { left: 15%; width: 35%; }
+      100% { left: 30%; width: 45%; }
+    }
+  </style>
 </head>
 <body>
-  <div class="bg-glow"></div>
+  <div class="bg-glow">
+    <div class="orb orb-blue"></div>
+    <div class="orb orb-purple"></div>
+  </div>
   <header class="nav">
     <div class="container nav-inner">
       <a href="../" class="brand">
-        <span class="brand-logo">↓</span>
+        <img src="../logo-dark.png" alt="File Download Manager" class="brand-logo" style="background:none;object-fit:contain;" />
         <span>File Download Manager</span>
       </a>
       <nav class="nav-links">
         <a href="../">Home</a>
         <a href="video.html">Video &amp; Trimming</a>
         <a href="browser-help.html">Browser Extension</a>
+        <a href="queues-and-scheduler.html">Queues &amp; Q</a>
         <a href="options.html">Settings</a>
-        <a href="queues-and-scheduler.html">Queues</a>
       </nav>
     </div>
   </header>
 
-  <main class="container" style="padding:56px 0;">
+  <main class="container" style="padding:56px 0;" id="tutorials">
     <div class="section-head">
-      <h1>Tutorials &amp; <span class="grad-text">Documentation</span></h1>
-      <p>Learn how to get the most out of File Download Manager, the Browser Extension, and Premiere Pro integration.</p>
+      <h1>Visual <span class="grad-text">Tutorials &amp; Core Secrets</span></h1>
+      <p>Interactive animated walkthroughs showing how File Download Manager accelerates downloads, trims clips, captures audio, and organizes Queues (Q).</p>
+    </div>
+
+    <!-- Animated Visual Walkthroughs -->
+    <div class="walkthrough">
+      <div class="mock-win">
+        <div class="mock-bar">
+          <span class="dot" style="background:#ff5f56"></span>
+          <span class="dot" style="background:#ffbd2e"></span>
+          <span class="dot" style="background:#27c93f"></span>
+          <span style="margin-left:6px;">1. Multi-Thread Engine &amp; Queues (Q)</span>
+        </div>
+        <div class="mock-body">
+          <div class="dl-row">
+            <div class="dl-top"><span>4K_Project_Asset.mp4</span><span style="color:#38bdf8">16 Connections • 24.5 MB/s</span></div>
+            <div class="prog-track"><div class="prog-bar"></div></div>
+          </div>
+          <div class="dl-row">
+            <div class="dl-top"><span>Audio_Track_Pixabay.mp3</span><span style="color:#10b981">Q: Main Queue • Complete</span></div>
+            <div class="prog-track"><div class="prog-bar" style="animation:none;width:100%;background:#10b981"></div></div>
+          </div>
+          <p style="color:var(--muted);font-size:0.86rem;margin-top:8px;">
+            Files split automatically into parallel segments. Click <strong>Later</strong> to place files in Queue (<strong>Q</strong>) and run them in order.
+          </p>
+        </div>
+      </div>
+
+      <div class="mock-win">
+        <div class="mock-bar">
+          <span class="dot" style="background:#ff5f56"></span>
+          <span class="dot" style="background:#ffbd2e"></span>
+          <span class="dot" style="background:#27c93f"></span>
+          <span style="margin-left:6px;">2. Part of Video (In / Out) + Audio Bar</span>
+        </div>
+        <div class="mock-body">
+          <div style="display:flex;gap:8px;margin-bottom:8px;font-size:0.8rem;">
+            <span class="time-pill">Full video</span>
+            <span class="time-pill" style="background:#0071e3;color:#fff;border-color:#0071e3;">Part of video</span>
+          </div>
+          <div class="clip-anim"><div class="clip-sel"></div></div>
+          <div style="display:flex;justify-content:space-between;font-size:0.82rem;color:var(--muted);">
+            <span>From: <strong>00:15</strong></span>
+            <span>To: <strong>00:45</strong> (00:30)</span>
+          </div>
+          <p style="color:var(--muted);font-size:0.86rem;margin-top:12px;">
+            On Facebook/Instagram/YouTube, click <strong>Download this video</strong> to open the dialog &amp; trim any part—or click <strong>Download Audio</strong> while playing music!
+          </p>
+        </div>
+      </div>
     </div>
 
     <div class="grid-3">
+      <a href="queues-and-scheduler.html" class="card">
+        <div class="card-icon">⏱️</div>
+        <h3>How Queues (Q) &amp; Child Queues Work</h3>
+        <p>Visual guide to Main Download Queue, Synchronization Queue, column Q badges, and automatic scheduling.</p>
+      </a>
       <a href="video.html" class="card">
         <div class="card-icon">🎬</div>
         <h3>Video Downloads &amp; In/Out Trimming</h3>
-        <p>Download 4K/HDR videos, pick audio tracks or subtitles, and trim exact segments before downloading.</p>
+        <p>Using yt-dlp + gallery-dl + FFmpeg with In/Out sliders and custom timestamps.</p>
       </a>
       <a href="browser-help.html" class="card">
         <div class="card-icon">🌐</div>
-        <h3>Browser Extension Setup</h3>
-        <p>Install the Chrome/Edge/Firefox extension, capture Facebook/Instagram feeds, and grab playing audio.</p>
-      </a>
-      <a href="options.html" class="card">
-        <div class="card-icon">⚙️</div>
-        <h3>Options &amp; Tool Auto-Updates</h3>
-        <p>Configure connection limits, save folders, proxy settings, and automatic yt-dlp / gallery-dl updates.</p>
-      </a>
-      <a href="queues-and-scheduler.html" class="card">
-        <div class="card-icon">⏱️</div>
-        <h3>Queues &amp; Scheduler</h3>
-        <p>Organize batch downloads into queues and schedule automatic start/stop times.</p>
-      </a>
-      <a href="command-line.html" class="card">
-        <div class="card-icon">💻</div>
-        <h3>Command Line &amp; Automation API</h3>
-        <p>Add downloads, pass cookies/headers, and control queues from scripts or terminal.</p>
+        <h3>Browser Extension &amp; Audio Capture</h3>
+        <p>Catch downloads, Facebook/Instagram Feed reels, and floating Download Audio bars.</p>
       </a>
       <a href="premiere-pro.html" class="card">
         <div class="card-icon">🎞️</div>
         <h3>Adobe Premiere Pro Extension</h3>
-        <p>Import trimmed video &amp; audio clips directly into your Premiere Pro project bin (After Effects coming soon).</p>
+        <p>Download trimmed clips straight into your Premiere Pro project bin (After Effects coming soon).</p>
+      </a>
+      <a href="options.html" class="card">
+        <div class="card-icon">⚙️</div>
+        <h3>Options &amp; Tool Auto-Updates</h3>
+        <p>Manage 16x connections, Dark/Light icons, and one-click yt-dlp / gallery-dl updates.</p>
+      </a>
+      <a href="ai-assistants.html" class="card">
+        <div class="card-icon">✨</div>
+        <h3>100% Free — All Included</h3>
+        <p>Everything included with zero subscriptions, zero trial limits, and zero speed caps.</p>
       </a>
     </div>
   </main>
