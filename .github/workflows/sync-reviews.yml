@@ -1,0 +1,46 @@
+name: Sync Reviews
+
+on:
+  discussion:
+    types: [created, edited, deleted]
+  push:
+    branches: [main]
+    paths:
+      - "reviews-config.json"
+      - ".github/scripts/sync-reviews.mjs"
+      - ".github/workflows/sync-reviews.yml"
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Sync GitHub Discussions & Chrome Web Store reviews
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node .github/scripts/sync-reviews.mjs
+
+      - name: Commit updated reviews.json if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reviews.json
+          if git diff --cached --quiet; then
+            echo "No review changes to commit."
+          else
+            git commit -m "chore: sync latest reviews"
+            git push
+          fi

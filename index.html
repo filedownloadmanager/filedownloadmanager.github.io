@@ -172,30 +172,42 @@
     <section id="reviews" class="container">
       <div class="section-head">
         <h2>User Reviews &amp; Ratings</h2>
-        <p>See what creators and power users say—or leave your own rating below.</p>
+        <p>Latest 15 community reviews synced via GitHub Discussions — hover any card to pause scrolling.</p>
       </div>
-      <div id="reviewsGrid" class="grid-3" style="margin-bottom:26px;">
-        <div class="card">
-          <div class="stars">★★★★★</div>
-          <h3>Youssef M.</h3>
-          <p>“The In/Out clip trimmer and Premiere Pro extension save me hours every week when grabbing B-roll.”</p>
+
+      <!-- Review Totals & Source Badges -->
+      <div class="reviews-summary" aria-label="Review statistics and sources">
+        <div class="summary-pill">
+          <span class="stars-inline">★★★★★</span>
+          <span id="reviewsAvgScore">—</span>
+          <span class="pill-sub" id="reviewsHighlightNote">Preview Mode</span>
         </div>
-        <div class="card">
-          <div class="stars">★★★★★</div>
-          <h3>Sarah K.</h3>
-          <p>“Finally a modern download manager that catches audio tracks on music sites and handles Facebook videos cleanly.”</p>
+        <div class="summary-pill">
+          <span>Total Reviews:</span>
+          <span class="source-count" id="reviewsTotalCount">0</span>
         </div>
-        <div class="card">
-          <div class="stars">★★★★★</div>
-          <h3>Karim B.</h3>
-          <p>“Super fast multi-threaded downloads and the automatic yt-dlp / gallery-dl updater works effortlessly.”</p>
-        </div>
+        <a class="summary-pill" href="https://github.com/filedownloadmanager/filedownloadmanager.github.io/discussions?discussions_q=category%3AGeneral" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          <span>GitHub Discussions</span>
+          <span class="source-count" id="ghReviewCount">0</span>
+        </a>
+        <span id="cwsPill" class="summary-pill" title="Chrome Web Store reviews will sync automatically once the extension is published">
+          <span>Chrome Web Store</span>
+          <span id="cwsReviewBadge" class="badge-soon">Coming Soon</span>
+        </span>
       </div>
+
+      <!-- Moving Hover-Pause Review Marquee -->
+      <div id="reviewsMarquee" class="reviews-marquee" aria-label="Latest user reviews">
+        <div id="reviewsTrack" class="marquee-track"></div>
+      </div>
+      <p class="review-hint">Hover over any review to pause • Verified reviews auto-sync from GitHub Discussions (and Chrome Web Store once live)</p>
 
       <div class="grid-2">
         <!-- Leave a Review -->
         <div class="card">
-          <h3 style="margin-bottom:12px;">Leave a Review</h3>
+          <h3 style="margin-bottom:8px;">Leave a Review</h3>
+          <p style="margin-bottom:14px;font-size:0.86rem;">Previews instantly above and opens GitHub Discussions so your review appears for everyone.</p>
           <form id="reviewForm">
             <div class="form-group">
               <input id="revName" type="text" placeholder="Your name" required />
@@ -205,18 +217,22 @@
                 <option value="5">★★★★★ (5/5)</option>
                 <option value="4">★★★★☆ (4/5)</option>
                 <option value="3">★★★☆☆ (3/5)</option>
+                <option value="2">★★☆☆☆ (2/5)</option>
+                <option value="1">★☆☆☆☆ (1/5)</option>
               </select>
             </div>
             <div class="form-group">
               <textarea id="revText" rows="3" placeholder="Share your experience..." required></textarea>
             </div>
-            <button type="submit" class="btn btn-primary">Post Review</button>
+            <button type="submit" class="btn btn-primary">Post Review on GitHub →</button>
+            <div id="revStatus" style="margin-top:8px;color:var(--accent-sky);font-size:0.85rem;"></div>
           </form>
         </div>
 
         <!-- Suggestions / Feedback -->
         <div class="card" id="feedback">
-          <h3 style="margin-bottom:12px;">Send a Suggestion or Bug Report</h3>
+          <h3 style="margin-bottom:8px;">Send a Suggestion or Bug Report</h3>
+          <p style="margin-bottom:14px;font-size:0.86rem;">Report bugs or request new features directly via GitHub Issues.</p>
           <form id="suggestionForm">
             <div class="form-group">
               <input id="sugTitle" type="text" placeholder="Feature idea or topic" required />
@@ -225,7 +241,7 @@
               <textarea id="sugBody" rows="4" placeholder="Describe your suggestion..." required></textarea>
             </div>
             <button type="submit" class="btn btn-glass">Submit via GitHub →</button>
-            <div id="sugStatus" style="margin-top:8px;color:var(--accent-3);font-size:0.85rem;"></div>
+            <div id="sugStatus" style="margin-top:8px;color:var(--accent-sky);font-size:0.85rem;"></div>
           </form>
         </div>
       </div>
