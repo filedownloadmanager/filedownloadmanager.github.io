@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>File Download Manager — Fast Multi-Thread & Video/Audio Downloader</title>
-  <link rel="icon" href="favicon.ico" />
+  <link rel="icon" href="favicon.ico" media="(prefers-color-scheme: light)" />
+  <link rel="icon" href="favicon-dark.ico" media="(prefers-color-scheme: dark)" />
   <meta name="description" content="Download files, 4K videos, trimmed video clips, audio tracks, and torrents at maximum speed with Browser & Premiere Pro extensions." />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -18,7 +19,10 @@
   <header class="nav">
     <div class="container nav-inner">
       <a href="#top" class="brand">
-        <img src="logo.png" alt="File Download Manager" class="brand-logo" style="background:none;object-fit:contain;" />
+        <picture>
+          <source srcset="logo-dark.png" media="(prefers-color-scheme: dark)" />
+          <img src="logo.png" alt="File Download Manager" class="brand-logo" style="background:none;object-fit:contain;" />
+        </picture>
         <span>File Download Manager</span>
       </a>
       <nav class="nav-links">
