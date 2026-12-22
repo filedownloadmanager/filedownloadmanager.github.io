@@ -54,6 +54,307 @@
     });
   }
 
+  // ---- Interactive Live App Preview (Desktop & Android/Mobile) ----
+  const lpWindow = document.getElementById("lpWindow");
+  const lpCaptureView = document.getElementById("lpCaptureView");
+  const lpThemeBtn = document.getElementById("lpThemeBtn");
+  const lpCatsEl = document.getElementById("lpCategories");
+  const lpRowsEl = document.getElementById("lpRows");
+  const lpAddBar = document.getElementById("lpAddBar");
+  const lpUrlInput = document.getElementById("lpUrlInput");
+  const lpAddCancel = document.getElementById("lpAddCancel");
+  const lpOverlay = document.getElementById("lpOverlay");
+  const lpStatusLeft = document.getElementById("lpStatusLeft");
+  const lpStatusRight = document.getElementById("lpStatusRight");
+  const lpBtnResume = document.getElementById("lpBtnResume");
+  const lpBtnStop = document.getElementById("lpBtnStop");
+  const lpBtnDelete = document.getElementById("lpBtnDelete");
+
+  if (lpWindow && lpCatsEl && lpRowsEl) {
+    const LP_CATS = [
+      { id: "all", label: "All Downloads", icon: "📁" },
+      { id: "compressed", label: "Compressed", icon: "🗜" },
+      { id: "documents", label: "Documents", icon: "📄" },
+      { id: "music", label: "Music", icon: "🎵" },
+      { id: "programs", label: "Programs", icon: "⚙️" },
+      { id: "video", label: "Video", icon: "🎬" },
+      { id: "torrents", label: "Torrents", icon: "🧲" },
+      { id: "unfinished", label: "Unfinished", icon: "⏬" },
+      { id: "finished", label: "Finished", icon: "✅" }
+    ];
+
+    let lpItems = [
+      { id: 1, source: "Web", name: "ubuntu-26.04-desktop-amd64.iso", size: "6.00 GB", pct: 24.5, state: "downloading", rate: "4.12 MB/s", cat: "programs" },
+      { id: 2, source: "Web", name: "big-buck-bunny-1080p.mp4", size: "180.0 MB", pct: 100, state: "complete", rate: "", cat: "video" },
+      { id: 3, source: "Web", name: "project-report-2026.pdf", size: "4.00 MB", pct: 100, state: "complete", rate: "", cat: "documents" },
+      { id: 4, source: "Web", name: "holiday-photos.zip", size: "64.0 MB", pct: 100, state: "complete", rate: "", cat: "compressed" },
+      { id: 5, source: "Web", name: "podcast-episode-42.mp3", size: "38.0 MB", pct: 100, state: "complete", rate: "", cat: "music" },
+      { id: 6, source: "Torrent", name: "archlinux-2026-x86_64.iso", size: "1.12 GB", pct: 62.0, state: "paused", rate: "Paused", cat: "torrents" }
+    ];
+    let lpCat = "all";
+    let lpSelected = 1;
+    let lpNextId = 7;
+
+    // Default to Android/Mobile view automatically on phone screens
+    if (window.innerWidth <= 760) {
+      lpWindow.setAttribute("data-view", "mobile");
+      document.querySelectorAll("[data-lp-view]").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-lp-view") === "mobile");
+      });
+    }
+
+    const filterItems = (cat) => lpItems.filter((it) => {
+      if (cat === "all") return true;
+      if (cat === "unfinished") return it.state !== "complete";
+      if (cat === "finished") return it.state === "complete";
+      return it.cat === cat;
+    });
+
+    function syncToolbarButtons() {
+      const sel = lpItems.find((x) => x.id === lpSelected);
+      if (lpBtnResume) lpBtnResume.disabled = !sel || sel.state === "downloading" || sel.state === "complete";
+      if (lpBtnStop) lpBtnStop.disabled = !sel || sel.state !== "downloading";
+      if (lpBtnDelete) lpBtnDelete.disabled = !sel;
+    }
+
+    function renderLivePreview() {
+      lpCatsEl.replaceChildren();
+      for (const c of LP_CATS) {
+        const count = filterItems(c.id).length;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `fdm-cat-btn${lpCat === c.id ? " active" : ""}`;
+        const left = document.createElement("span");
+        left.textContent = `${c.icon} ${c.label}`;
+        const cnt = document.createElement("span");
+        cnt.className = "fdm-cat-count";
+        cnt.textContent = `(${count})`;
+        btn.append(left, cnt);
+        btn.addEventListener("click", () => {
+          lpCat = c.id;
+          renderLivePreview();
+        });
+        lpCatsEl.appendChild(btn);
+      }
+
+      const shown = filterItems(lpCat);
+      lpRowsEl.replaceChildren();
+      if (shown.length === 0) {
+        const empty = document.createElement("div");
+        empty.style.cssText = "padding:32px;text-align:center;color:var(--fdm-muted);font-size:0.84rem;";
+        empty.textContent = "No items in this category. Click Add URL above to try downloading!";
+        lpRowsEl.appendChild(empty);
+      } else {
+        for (const it of shown) {
+          const row = document.createElement("div");
+          row.className = `fdm-row${lpSelected === it.id ? " selected" : ""}`;
+          row.addEventListener("click", () => {
+            lpSelected = it.id;
+            renderLivePreview();
+          });
+
+          const srcWrap = document.createElement("div");
+          const srcChip = document.createElement("span");
+          srcChip.className = `fdm-source-chip${it.source === "Torrent" ? " torrent" : ""}`;
+          srcChip.textContent = it.source;
+          srcWrap.appendChild(srcChip);
+
+          const nameWrap = document.createElement("div");
+          nameWrap.className = "fdm-fname";
+          nameWrap.textContent = it.name;
+          if (it.state !== "complete") {
+            const track = document.createElement("div");
+            track.className = "fdm-prog-track";
+            const fill = document.createElement("div");
+            fill.className = "fdm-prog-fill";
+            fill.style.width = `${Math.min(100, it.pct).toFixed(1)}%`;
+            track.appendChild(fill);
+            nameWrap.appendChild(track);
+          }
+
+          const size = document.createElement("div");
+          size.textContent = it.size;
+
+          const status = document.createElement("div");
+          status.textContent = it.state === "complete"
+            ? "Complete"
+            : it.state === "paused"
+              ? `${it.pct.toFixed(1)}% (Paused)`
+              : `${it.pct.toFixed(1)}%`;
+
+          const rate = document.createElement("div");
+          rate.textContent = it.state === "downloading" ? it.rate : (it.state === "paused" ? "Paused" : "Done");
+
+          row.append(srcWrap, nameWrap, size, status, rate);
+          lpRowsEl.appendChild(row);
+        }
+      }
+
+      const active = lpItems.filter((x) => x.state === "downloading");
+      if (lpStatusLeft) lpStatusLeft.textContent = `${shown.length} downloads`;
+      if (lpStatusRight) {
+        lpStatusRight.textContent = active.length
+          ? `${active.length} downloading, ${(active.length * 4.12).toFixed(2)} MB/sec`
+          : "Queue idle";
+      }
+      syncToolbarButtons();
+    }
+
+    function openPreviewOverlay(kind) {
+      if (!lpOverlay) return;
+      lpOverlay.replaceChildren();
+      const card = document.createElement("div");
+      card.className = "fdm-modal-card";
+      const head = document.createElement("div");
+      head.className = "fdm-modal-head";
+      const title = document.createElement("span");
+      const closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.className = "lp-toggle";
+      closeBtn.textContent = "✕ Close";
+      closeBtn.addEventListener("click", () => { lpOverlay.hidden = true; });
+      head.append(title, closeBtn);
+      card.appendChild(head);
+
+      const rows = kind === "options"
+        ? [
+            ["Max Connections", "16x Dynamic"],
+            ["Appearance", lpWindow.classList.contains("fdm-dark") ? "Dark Theme" : "Light Theme"],
+            ["Browser Capture", "Chrome + Video / Audio Sniffer"],
+            ["Auto Updater", "yt-dlp & gallery-dl Auto-Check"]
+          ]
+        : [
+            ["📁 Main download queue", "Daily at 11:00 PM"],
+            ["📁 Synchronization queue", "Every 6 hours"],
+            ["🛡️ Download limits", "Unlimited (16x)"]
+          ];
+      title.textContent = kind === "options" ? "⚙ Settings Preview" : "🕒 Scheduler Preview";
+      for (const [k, v] of rows) {
+        const r = document.createElement("div");
+        r.className = "fdm-modal-row";
+        const lk = document.createElement("span");
+        lk.textContent = k;
+        const lv = document.createElement("strong");
+        lv.textContent = v;
+        r.append(lk, lv);
+        card.appendChild(r);
+      }
+      lpOverlay.appendChild(card);
+      lpOverlay.hidden = false;
+    }
+
+    if (lpOverlay) {
+      lpOverlay.addEventListener("click", (e) => {
+        if (e.target === lpOverlay) lpOverlay.hidden = true;
+      });
+    }
+
+    document.querySelectorAll("[data-lp-view]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.getAttribute("data-lp-view");
+        document.querySelectorAll("[data-lp-view]").forEach((b) => b.classList.toggle("active", b === btn));
+        if (mode === "capture") {
+          lpWindow.hidden = true;
+          if (lpCaptureView) lpCaptureView.hidden = false;
+        } else {
+          if (lpCaptureView) lpCaptureView.hidden = true;
+          lpWindow.hidden = false;
+          lpWindow.setAttribute("data-view", mode);
+        }
+      });
+    });
+
+    const togglePreviewTheme = () => {
+      const isDark = lpWindow.classList.toggle("fdm-dark");
+      lpWindow.classList.toggle("fdm-light", !isDark);
+      if (lpThemeBtn) lpThemeBtn.textContent = isDark ? "🌙 Dark" : "☀️ Light";
+    };
+    if (lpThemeBtn) lpThemeBtn.addEventListener("click", togglePreviewTheme);
+
+    document.querySelectorAll("[data-lp-action]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const act = btn.getAttribute("data-lp-action");
+        if (act === "add-url" && lpAddBar) {
+          lpAddBar.hidden = !lpAddBar.hidden;
+          if (!lpAddBar.hidden && lpUrlInput) lpUrlInput.focus();
+        } else if (act === "add-torrent") {
+          const id = lpNextId++;
+          lpItems.unshift({ id, source: "Torrent", name: `fedora-workstation-${id}.torrent`, size: "2.10 GB", pct: 8.0, state: "downloading", rate: "6.45 MB/s", cat: "torrents" });
+          lpSelected = id;
+          renderLivePreview();
+        } else if (act === "resume") {
+          const it = lpItems.find((x) => x.id === lpSelected);
+          if (it && it.state !== "complete") {
+            it.state = "downloading";
+            it.rate = "4.85 MB/s";
+          }
+          renderLivePreview();
+        } else if (act === "stop") {
+          const it = lpItems.find((x) => x.id === lpSelected);
+          if (it && it.state === "downloading") {
+            it.state = "paused";
+            it.rate = "Paused";
+          }
+          renderLivePreview();
+        } else if (act === "stop-all") {
+          lpItems.forEach((x) => { if (x.state === "downloading") { x.state = "paused"; x.rate = "Paused"; } });
+          renderLivePreview();
+        } else if (act === "start-queue") {
+          lpItems.forEach((x) => { if (x.state === "paused") { x.state = "downloading"; x.rate = "5.20 MB/s"; } });
+          renderLivePreview();
+        } else if (act === "delete") {
+          lpItems = lpItems.filter((x) => x.id !== lpSelected);
+          lpSelected = lpItems[0]?.id || 0;
+          renderLivePreview();
+        } else if (act === "options" || act === "scheduler") {
+          openPreviewOverlay(act);
+        } else if (act === "theme") {
+          togglePreviewTheme();
+        }
+      });
+    });
+
+    if (lpAddBar && lpUrlInput) {
+      lpAddBar.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const raw = lpUrlInput.value.trim();
+        const fname = raw.split("/").pop()?.split("?")[0] || `download-${lpNextId}.mp4`;
+        const id = lpNextId++;
+        lpItems.unshift({ id, source: "Web", name: fname, size: "142.0 MB", pct: 4.0, state: "downloading", rate: "7.80 MB/s", cat: "video" });
+        lpSelected = id;
+        lpAddBar.hidden = true;
+        renderLivePreview();
+      });
+    }
+    if (lpAddCancel && lpAddBar) {
+      lpAddCancel.addEventListener("click", () => { lpAddBar.hidden = true; });
+    }
+
+    document.querySelectorAll("[data-lp-toast]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (lpStatusRight) {
+          lpStatusRight.textContent = btn.getAttribute("data-lp-toast") || "";
+        }
+      });
+    });
+
+    renderLivePreview();
+    setInterval(() => {
+      let changed = false;
+      for (const it of lpItems) {
+        if (it.state === "downloading") {
+          it.pct = Math.min(100, it.pct + 1.4);
+          if (it.pct >= 100) {
+            it.state = "complete";
+            it.rate = "";
+          }
+          changed = true;
+        }
+      }
+      if (changed && !lpWindow.hidden) renderLivePreview();
+    }, 900);
+  }
+
   // Suggestions / Feedback -> opens pre-filled GitHub Issue
   const sugForm = document.getElementById("suggestionForm");
   if (sugForm) {

@@ -48,8 +48,142 @@
         <a href="#extension" class="btn btn-glass">Get Browser Extension</a>
         <a href="help/" class="btn btn-glass">Read Tutorials</a>
       </div>
-      <div style="max-width:920px;margin:0 auto;">
-        <img src="help/images/main-window.png" alt="File Download Manager Interface" style="width:100%;border-radius:18px;border:1px solid var(--card-border);box-shadow:0 24px 70px rgba(0,0,0,0.45);" />
+      <!-- Interactive Live App Preview (Desktop & Android/Mobile views + Real Capture toggle) -->
+      <div class="live-preview-shell" id="livePreviewSection">
+        <div class="live-preview-bar">
+          <span class="live-status-chip">
+            <span class="live-dot"></span>
+            Interactive Live App Preview
+          </span>
+          <div class="live-controls" role="group" aria-label="Preview display modes">
+            <button type="button" class="lp-toggle active" data-lp-view="desktop">🖥 Desktop</button>
+            <button type="button" class="lp-toggle" data-lp-view="mobile">📱 Android / Mobile</button>
+            <button type="button" class="lp-toggle" data-lp-view="capture">📷 Real Capture</button>
+            <button type="button" class="lp-toggle" id="lpThemeBtn" title="Switch preview Light / Dark">🌙 Dark</button>
+          </div>
+        </div>
+
+        <!-- Static Real Offscreen Capture View (toggled on click) -->
+        <div id="lpCaptureView" class="lp-capture-wrap" hidden>
+          <img src="help/images/main-window.png" alt="Real File Download Manager Windows Capture" />
+        </div>
+
+        <!-- Interactive Live Window -->
+        <div id="lpWindow" class="fdm-window fdm-dark" data-view="desktop" aria-label="Interactive File Download Manager Preview">
+          <!-- Titlebar -->
+          <div class="fdm-titlebar">
+            <div class="fdm-title-left">
+              <img src="logo-dark.png" alt="" class="fdm-title-icon" />
+              <span>File Download Manager 0.1.0-beta</span>
+            </div>
+            <div class="fdm-win-btns" aria-hidden="true">
+              <span>─</span><span>□</span><span class="fdm-win-close">✕</span>
+            </div>
+          </div>
+
+          <!-- Compact Desktop Menu Bar -->
+          <div class="fdm-menubar">
+            <button type="button" class="fdm-menu-item" data-lp-toast="Tasks menu: Add URL, Batch download, Exit">Tasks</button>
+            <button type="button" class="fdm-menu-item" data-lp-toast="File menu: Stop download, Remove, Export list">File</button>
+            <button type="button" class="fdm-menu-item" data-lp-action="options">Downloads</button>
+            <button type="button" class="fdm-menu-item" data-lp-action="theme">View</button>
+            <button type="button" class="fdm-menu-item" data-lp-toast="Help: Interactive Tutorials &amp; Shortcuts">Help</button>
+          </div>
+
+          <!-- Animated Apple-style Toolbar -->
+          <div class="fdm-toolbar" id="lpToolbar">
+            <button type="button" class="fdm-tb-btn anim-url" data-lp-action="add-url">
+              <span class="fdm-squircle sq-blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              </span>
+              <span class="fdm-tb-lbl">Add URL</span>
+            </button>
+            <button type="button" class="fdm-tb-btn anim-torrent" data-lp-action="add-torrent">
+              <span class="fdm-squircle sq-purple">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 15v-5a6 6 0 0 1 12 0v5"/><path d="M6 15v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3"/><path d="M14 15v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3"/></svg>
+              </span>
+              <span class="fdm-tb-lbl">Add Torrent</span>
+            </button>
+            <button type="button" class="fdm-tb-btn anim-play" id="lpBtnResume" data-lp-action="resume">
+              <span class="fdm-squircle sq-green">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+              </span>
+              <span class="fdm-tb-lbl">Resume</span>
+            </button>
+            <button type="button" class="fdm-tb-btn anim-stop" id="lpBtnStop" data-lp-action="stop">
+              <span class="fdm-squircle sq-amber">
+                <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>
+              </span>
+              <span class="fdm-tb-lbl">Stop</span>
+            </button>
+            <button type="button" class="fdm-tb-btn anim-hand" data-lp-action="stop-all">
+              <span class="fdm-squircle sq-red">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 11V6a2 2 0 0 0-4 0v4"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M6 14v-1a2 2 0 0 0-4 0v3a7 7 0 0 0 7 7h2a7 7 0 0 0 7-7v-5a2 2 0 0 0-4 0"/></svg>
+              </span>
+              <span class="fdm-tb-lbl">Stop All</span>
+            </button>
+            <button type="button" class="fdm-tb-btn anim-trash" id="lpBtnDelete" data-lp-action="delete">
+              <span class="fdm-squircle sq-red">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>
+              </span>
+              <span class="fdm-tb-lbl">Delete</span>
+            </button>
+            <button type="button" class="fdm-tb-btn anim-gear" data-lp-action="options">
+              <span class="fdm-squircle sq-slate">
+                <svg class="lp-gear-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+              </span>
+              <span class="fdm-tb-lbl">Options</span>
+            </button>
+            <button type="button" class="fdm-tb-btn anim-sched" data-lp-action="scheduler">
+              <span class="fdm-squircle sq-cyan">
+                <svg viewBox="0 0 64 64" fill="currentColor">
+                  <path class="lp-sched-ring" d="M59.17 32.02a3.28 3.28 0 0 0-5.66 1.93C50.43 60.29 12.93 59.68 10.55 33.33A21.46 21.46 0 0 1 30.05 10.5a3.26 3.26 0 0 0-.51-6.49C3.06 5.86-5.85 43.21 17.65 56.39c9 4.61 19.18 4.96 27.95.14A28.03 28.03 0 0 0 60 34.46a3.22 3.22 0 0 0-.83-2.44z"/>
+                  <path d="M14.5 32a17.5 17.5 0 1 0 35 0 17.5 17.5 0 0 0-35 0zm18.5-12v9.18A3.04 3.04 0 0 1 34.82 31h6.31a1 1 0 0 1 0 2h-6.31A3 3 0 1 1 31 29.18V20a1 1 0 0 1 2 0z"/>
+                </svg>
+              </span>
+              <span class="fdm-tb-lbl">Scheduler</span>
+            </button>
+            <button type="button" class="fdm-tb-btn anim-play" data-lp-action="start-queue">
+              <span class="fdm-squircle sq-green">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+              </span>
+              <span class="fdm-tb-lbl">Start Queue</span>
+            </button>
+            <button type="button" class="fdm-tb-btn anim-stop" data-lp-action="stop-all">
+              <span class="fdm-squircle sq-amber">
+                <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>
+              </span>
+              <span class="fdm-tb-lbl">Stop Queue</span>
+            </button>
+          </div>
+
+          <!-- Inline Add URL bar (appears on Add URL click) -->
+          <form id="lpAddBar" class="fdm-add-bar" hidden>
+            <input id="lpUrlInput" type="url" value="https://cdn.example.com/4k-drone-reel.mp4" placeholder="Paste any video, audio, or file URL..." required />
+            <button type="submit" class="btn btn-primary" style="padding:6px 14px;font-size:0.8rem;border-radius:8px;">Start Download</button>
+            <button type="button" id="lpAddCancel" class="btn btn-glass" style="padding:6px 10px;font-size:0.8rem;border-radius:8px;">✕</button>
+          </form>
+
+          <!-- Main Body: Categories + Download List (Desktop) / Filter Pills + Cards (Android/Mobile) -->
+          <div class="fdm-body">
+            <aside class="fdm-sidebar" id="lpCategories" aria-label="Categories"></aside>
+            <div class="fdm-main-list">
+              <div class="fdm-table-head">
+                <span>Source</span><span>File Name</span><span>Size</span><span>Status</span><span>Rate</span>
+              </div>
+              <div id="lpRows" class="fdm-rows"></div>
+            </div>
+          </div>
+
+          <!-- Interactive Modal Sheet Overlays inside Preview (Options / Scheduler) -->
+          <div id="lpOverlay" class="fdm-overlay" hidden></div>
+
+          <!-- Status Bar -->
+          <div class="fdm-statusbar">
+            <span id="lpStatusLeft">7 downloads</span>
+            <span id="lpStatusRight">1 downloading, 3.9 MB/sec</span>
+          </div>
+        </div>
       </div>
     </section>
 
