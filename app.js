@@ -4,11 +4,27 @@
   const siteThemeIcon = document.getElementById("siteThemeIcon");
   const siteThemeLabel = document.getElementById("siteThemeLabel");
   function syncSiteThemeBtn(mode) {
-    if (siteThemeIcon) siteThemeIcon.textContent = mode === "dark" ? "☀️" : "🌙";
-    if (siteThemeLabel) siteThemeLabel.textContent = mode === "dark" ? "Light" : "Dark";
+    const dark = mode === "dark";
+    if (siteThemeIcon) siteThemeIcon.textContent = dark ? "☀️" : "🌙";
+    if (siteThemeLabel) siteThemeLabel.textContent = dark ? "Light" : "Dark";
+    const prefix = document.querySelector('link[rel="stylesheet"]')?.getAttribute("href")?.startsWith("../") ? "../" : "";
+    const fav = document.querySelector('link[rel="icon"]');
+    if (fav) fav.setAttribute("href", `${prefix}${dark ? "favicon-dark.ico" : "favicon.ico"}`);
+    document.querySelectorAll(".brand-logo, .hero-logo-img").forEach((img) => {
+      img.setAttribute("src", `${prefix}${dark ? "logo-dark.png" : "logo.png"}`);
+    });
   }
   const initMode = document.documentElement.getAttribute("data-theme") || "light";
   syncSiteThemeBtn(initMode);
+  try {
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    mq.addEventListener?.("change", (ev) => {
+      if (localStorage.getItem("fdm_site_theme")) return;
+      const next = ev.matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", next);
+      syncSiteThemeBtn(next);
+    });
+  } catch {}
   if (siteThemeBtn) {
     siteThemeBtn.addEventListener("click", () => {
       const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
@@ -298,6 +314,8 @@
       const isDark = lpWindow.classList.toggle("fdm-dark");
       lpWindow.classList.toggle("fdm-light", !isDark);
       if (lpThemeBtn) lpThemeBtn.textContent = isDark ? "🌙 Dark" : "☀️ Light";
+      const lpIcon = lpWindow.querySelector(".fdm-title-icon");
+      if (lpIcon) lpIcon.setAttribute("src", isDark ? "logo-dark.png" : "logo.png");
     };
     if (lpThemeBtn) lpThemeBtn.addEventListener("click", togglePreviewTheme);
 
