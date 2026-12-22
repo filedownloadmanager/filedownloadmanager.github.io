@@ -1,41 +1,54 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>File Download Manager — Fast Multi-Thread & Video/Audio Downloader</title>
+  <title>File Download Manager — Fast Multi-Thread &amp; Video/Audio Downloader</title>
   <link rel="icon" href="favicon-dark.ico" />
-  <meta name="description" content="Download files, 4K videos, trimmed video clips, audio tracks, and torrents at maximum speed with Browser & Premiere Pro extensions." />
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <meta name="description" content="Download files, 4K videos, trimmed video clips, audio tracks, and torrents at maximum speed with Browser &amp; Premiere Pro extensions." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("fdm_site_theme");
+        const mode = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", mode);
+      } catch {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
-  <div class="bg-glow">
-    <div class="orb orb-blue"></div>
-    <div class="orb orb-purple"></div>
-    <div class="orb orb-cyan"></div>
-  </div>
+  <div class="sky-backdrop" aria-hidden="true"></div>
 
-  <header class="nav">
-    <div class="container nav-inner">
+  <header class="nav-wrap">
+    <div class="nav-capsule">
       <a href="#top" class="brand">
-        <img src="logo-dark.png" alt="File Download Manager" class="brand-logo" style="background:none;object-fit:contain;" />
+        <img src="logo-dark.png" alt="File Download Manager" class="brand-logo" />
         <span>File Download Manager</span>
       </a>
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="Primary">
         <a href="#features">Features</a>
-        <a href="#trim-demo">Clip Trimmer</a>
-        <a href="#extension">Browser Extension</a>
-        <a href="#premiere">Premiere Pro</a>
-        <a href="help/">Tutorials &amp; Help</a>
+        <a href="#trim-demo">Trimmer</a>
+        <a href="#extension">Extensions</a>
+        <a href="#faq">FAQ</a>
         <a href="#reviews">Reviews</a>
-        <a href="#donate">Support</a>
+        <a href="help/">Help</a>
       </nav>
-      <a href="https://github.com/filedownloadmanager/file-download-manager/releases" class="btn btn-primary">Download Now</a>
+      <div class="nav-actions">
+        <button id="siteThemeToggle" class="theme-switch" type="button" aria-label="Toggle Light or Dark mode" title="Switch Light / Dark mode">
+          <span id="siteThemeIcon">🌙</span>
+          <span id="siteThemeLabel">Dark</span>
+        </button>
+        <a href="https://github.com/filedownloadmanager/file-download-manager/releases" class="btn btn-cta">Download</a>
+      </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- Hero -->
+    <!-- Hero over Dark Blue -> Light Blue -> White Gradient -->
     <section class="hero container">
       <div class="hero-logo-wrap" aria-hidden="true">
         <div class="hero-logo-aura"></div>
@@ -44,168 +57,166 @@
           <img src="logo-dark.png" alt="File Download Manager Logo" class="hero-logo-img" />
         </div>
       </div>
-      <span class="pill">⚡ 100% Free • 16x Acceleration • Built-in yt-dlp, gallery-dl &amp; FFmpeg</span>
-      <h1>Download Everything Faster.<br /><span class="grad-text">Trim, Capture &amp; Edit Instantly.</span></h1>
-      <p>
+
+      <span class="hero-pill">⚡ 100% Free • 16x Acceleration • Built-in yt-dlp, gallery-dl &amp; FFmpeg</span>
+      <h1>
+        Download everything faster.<br />
+        <span class="serif-accent">Trim, capture &amp; edit.</span>
+      </h1>
+      <p class="hero-sub">
         A lightweight, ultra-fast download manager with dynamic segment splitting, one-click browser video &amp; audio capture,
         live In/Out video trimming, and direct Adobe Premiere Pro integration.
       </p>
       <div class="hero-actions">
-        <a href="https://github.com/filedownloadmanager/file-download-manager/releases" class="btn btn-primary">Download for Windows (x64)</a>
-        <a href="#extension" class="btn btn-glass">Get Browser Extension</a>
-        <a href="help/" class="btn btn-glass">Read Tutorials</a>
+        <a href="https://github.com/filedownloadmanager/file-download-manager/releases" class="btn btn-hero-primary">Download for Windows (x64)</a>
+        <a href="#extension" class="btn btn-hero-glass">Get Browser Extension</a>
+        <a href="help/" class="btn btn-hero-glass">Tutorials &amp; Guides</a>
       </div>
-      <!-- Interactive Live App Preview (Desktop UI responsive across desktop & mobile screens) -->
+
+      <!-- Interactive Live App Preview (bridges atmospheric sky gradient into crisp content surface) -->
       <div class="live-preview-shell" id="livePreviewSection">
         <div class="live-preview-bar">
           <span class="live-status-chip">
             <span class="live-dot"></span>
-            Interactive Live Preview — Try clicking categories, downloads &amp; toolbar buttons
+            Interactive Live Preview — Click categories, downloads &amp; toolbar buttons
           </span>
           <div class="live-controls" role="group" aria-label="Preview display theme">
-            <button type="button" class="lp-toggle" id="lpThemeBtn" title="Switch preview Light / Dark">🌙 Dark</button>
+            <button type="button" class="lp-toggle" id="lpThemeBtn" title="Switch preview window Light / Dark">🌙 Dark Window</button>
           </div>
         </div>
 
         <div class="fdm-scroll-wrap">
           <div id="lpWindow" class="fdm-window fdm-dark" aria-label="Interactive File Download Manager Preview">
-          <!-- Titlebar -->
-          <div class="fdm-titlebar">
-            <div class="fdm-title-left">
-              <img src="logo-dark.png" alt="" class="fdm-title-icon" />
-              <span>File Download Manager 0.1.0-beta</span>
-            </div>
-            <div class="fdm-win-btns" aria-hidden="true">
-              <span>─</span><span>□</span><span class="fdm-win-close">✕</span>
-            </div>
-          </div>
-
-          <!-- Compact Desktop Menu Bar -->
-          <div class="fdm-menubar">
-            <button type="button" class="fdm-menu-item" data-lp-toast="Tasks menu: Add URL, Batch download, Exit">Tasks</button>
-            <button type="button" class="fdm-menu-item" data-lp-toast="File menu: Stop download, Remove, Export list">File</button>
-            <button type="button" class="fdm-menu-item" data-lp-action="options">Downloads</button>
-            <button type="button" class="fdm-menu-item" data-lp-action="theme">View</button>
-            <button type="button" class="fdm-menu-item" data-lp-toast="Help: Interactive Tutorials &amp; Shortcuts">Help</button>
-          </div>
-
-          <!-- Animated Apple-style Toolbar -->
-          <div class="fdm-toolbar" id="lpToolbar">
-            <button type="button" class="fdm-tb-btn anim-url" data-lp-action="add-url">
-              <span class="fdm-squircle sq-blue">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-              </span>
-              <span class="fdm-tb-lbl">Add URL</span>
-            </button>
-            <button type="button" class="fdm-tb-btn anim-torrent" data-lp-action="add-torrent">
-              <span class="fdm-squircle sq-purple">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 15v-5a6 6 0 0 1 12 0v5"/><path d="M6 15v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3"/><path d="M14 15v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3"/></svg>
-              </span>
-              <span class="fdm-tb-lbl">Add Torrent</span>
-            </button>
-            <button type="button" class="fdm-tb-btn anim-play" id="lpBtnResume" data-lp-action="resume">
-              <span class="fdm-squircle sq-green">
-                <svg class="lp-morph-svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path id="lpMorphResumeL" d="M5.5 4 L13.2 8.4 L13.2 15.6 L5.5 20 Z" />
-                  <path id="lpMorphResumeR" d="M12.8 8.2 L20 12 L20 12 L12.8 15.8 Z" />
-                </svg>
-              </span>
-              <span class="fdm-tb-lbl">Resume</span>
-            </button>
-            <button type="button" class="fdm-tb-btn anim-stop" id="lpBtnStop" data-lp-action="stop">
-              <span class="fdm-squircle sq-amber">
-                <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>
-              </span>
-              <span class="fdm-tb-lbl">Stop</span>
-            </button>
-            <button type="button" class="fdm-tb-btn anim-hand" data-lp-action="stop-all">
-              <span class="fdm-squircle sq-red">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 11V6a2 2 0 0 0-4 0v4"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M6 14v-1a2 2 0 0 0-4 0v3a7 7 0 0 0 7 7h2a7 7 0 0 0 7-7v-5a2 2 0 0 0-4 0"/></svg>
-              </span>
-              <span class="fdm-tb-lbl">Stop All</span>
-            </button>
-            <button type="button" class="fdm-tb-btn anim-trash" id="lpBtnDelete" data-lp-action="delete">
-              <span class="fdm-squircle sq-red">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>
-              </span>
-              <span class="fdm-tb-lbl">Delete</span>
-            </button>
-            <button type="button" class="fdm-tb-btn anim-gear" data-lp-action="options">
-              <span class="fdm-squircle sq-slate">
-                <svg class="lp-gear-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
-              </span>
-              <span class="fdm-tb-lbl">Options</span>
-            </button>
-            <button type="button" class="fdm-tb-btn anim-sched" data-lp-action="scheduler">
-              <span class="fdm-squircle sq-cyan">
-                <svg viewBox="0 0 64 64" fill="currentColor">
-                  <path class="lp-sched-ring" d="M59.17 32.02a3.28 3.28 0 0 0-5.66 1.93C50.43 60.29 12.93 59.68 10.55 33.33A21.46 21.46 0 0 1 30.05 10.5a3.26 3.26 0 0 0-.51-6.49C3.06 5.86-5.85 43.21 17.65 56.39c9 4.61 19.18 4.96 27.95.14A28.03 28.03 0 0 0 60 34.46a3.22 3.22 0 0 0-.83-2.44z"/>
-                  <path d="M14.5 32a17.5 17.5 0 1 0 35 0 17.5 17.5 0 0 0-35 0zm18.5-12v9.18A3.04 3.04 0 0 1 34.82 31h6.31a1 1 0 0 1 0 2h-6.31A3 3 0 1 1 31 29.18V20a1 1 0 0 1 2 0z"/>
-                </svg>
-              </span>
-              <span class="fdm-tb-lbl">Scheduler</span>
-            </button>
-            <button type="button" class="fdm-tb-btn anim-play" id="lpBtnStartQueue" data-lp-action="start-queue">
-              <span class="fdm-squircle sq-green">
-                <svg class="lp-morph-svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path id="lpMorphQueueL" d="M5.5 4 L13.2 8.4 L13.2 15.6 L5.5 20 Z" />
-                  <path id="lpMorphQueueR" d="M12.8 8.2 L20 12 L20 12 L12.8 15.8 Z" />
-                </svg>
-              </span>
-              <span class="fdm-tb-lbl">Start Queue</span>
-            </button>
-            <button type="button" class="fdm-tb-btn anim-stop" data-lp-action="stop-all">
-              <span class="fdm-squircle sq-amber">
-                <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>
-              </span>
-              <span class="fdm-tb-lbl">Stop Queue</span>
-            </button>
-          </div>
-
-          <!-- Inline Add URL bar (appears on Add URL click) -->
-          <form id="lpAddBar" class="fdm-add-bar" hidden>
-            <input id="lpUrlInput" type="url" value="https://cdn.example.com/4k-drone-reel.mp4" placeholder="Paste any video, audio, or file URL..." required />
-            <button type="submit" class="btn btn-primary" style="padding:6px 14px;font-size:0.8rem;border-radius:8px;">Start Download</button>
-            <button type="button" id="lpAddCancel" class="btn btn-glass" style="padding:6px 10px;font-size:0.8rem;border-radius:8px;">✕</button>
-          </form>
-
-          <!-- Main Body: Categories + Download List (Desktop) / Filter Pills + Cards (Android/Mobile) -->
-          <div class="fdm-body">
-            <aside class="fdm-sidebar" id="lpCategories" aria-label="Categories"></aside>
-            <div class="fdm-main-list">
-              <div class="fdm-table-head">
-                <span>Source</span><span>File Name</span><span>Size</span><span>Status</span><span>Rate</span>
+            <div class="fdm-titlebar">
+              <div class="fdm-title-left">
+                <img src="logo-dark.png" alt="" class="fdm-title-icon" />
+                <span>File Download Manager 0.1.0-beta</span>
               </div>
-              <div id="lpRows" class="fdm-rows"></div>
+              <div class="fdm-win-btns" aria-hidden="true">
+                <span>─</span><span>□</span><span class="fdm-win-close">✕</span>
+              </div>
             </div>
-          </div>
 
-          <!-- Interactive Modal Sheet Overlays inside Preview (Options / Scheduler) -->
-          <div id="lpOverlay" class="fdm-overlay" hidden></div>
+            <div class="fdm-menubar">
+              <button type="button" class="fdm-menu-item" data-lp-toast="Tasks menu: Add URL, Batch download, Exit">Tasks</button>
+              <button type="button" class="fdm-menu-item" data-lp-toast="File menu: Stop download, Remove, Export list">File</button>
+              <button type="button" class="fdm-menu-item" data-lp-action="options">Downloads</button>
+              <button type="button" class="fdm-menu-item" data-lp-action="theme">View</button>
+              <button type="button" class="fdm-menu-item" data-lp-toast="Help: Interactive Tutorials &amp; Shortcuts">Help</button>
+            </div>
 
-          <!-- Status Bar -->
-          <div class="fdm-statusbar">
-            <span id="lpStatusLeft">6 downloads</span>
-            <span id="lpStatusRight">1 downloading, 258.4 MB/sec</span>
-          </div>
+            <div class="fdm-toolbar" id="lpToolbar">
+              <button type="button" class="fdm-tb-btn anim-url" data-lp-action="add-url">
+                <span class="fdm-squircle sq-blue">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                </span>
+                <span class="fdm-tb-lbl">Add URL</span>
+              </button>
+              <button type="button" class="fdm-tb-btn anim-torrent" data-lp-action="add-torrent">
+                <span class="fdm-squircle sq-purple">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 15v-5a6 6 0 0 1 12 0v5"/><path d="M6 15v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3"/><path d="M14 15v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3"/></svg>
+                </span>
+                <span class="fdm-tb-lbl">Add Torrent</span>
+              </button>
+              <button type="button" class="fdm-tb-btn anim-play" id="lpBtnResume" data-lp-action="resume">
+                <span class="fdm-squircle sq-green">
+                  <svg class="lp-morph-svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path id="lpMorphResumeL" d="M5.5 4 L13.2 8.4 L13.2 15.6 L5.5 20 Z" />
+                    <path id="lpMorphResumeR" d="M12.8 8.2 L20 12 L20 12 L12.8 15.8 Z" />
+                  </svg>
+                </span>
+                <span class="fdm-tb-lbl">Resume</span>
+              </button>
+              <button type="button" class="fdm-tb-btn anim-stop" id="lpBtnStop" data-lp-action="stop">
+                <span class="fdm-squircle sq-amber">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>
+                </span>
+                <span class="fdm-tb-lbl">Stop</span>
+              </button>
+              <button type="button" class="fdm-tb-btn anim-hand" data-lp-action="stop-all">
+                <span class="fdm-squircle sq-red">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 11V6a2 2 0 0 0-4 0v4"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M6 14v-1a2 2 0 0 0-4 0v3a7 7 0 0 0 7 7h2a7 7 0 0 0 7-7v-5a2 2 0 0 0-4 0"/></svg>
+                </span>
+                <span class="fdm-tb-lbl">Stop All</span>
+              </button>
+              <button type="button" class="fdm-tb-btn anim-trash" id="lpBtnDelete" data-lp-action="delete">
+                <span class="fdm-squircle sq-red">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>
+                </span>
+                <span class="fdm-tb-lbl">Delete</span>
+              </button>
+              <button type="button" class="fdm-tb-btn anim-gear" data-lp-action="options">
+                <span class="fdm-squircle sq-slate">
+                  <svg class="lp-gear-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+                </span>
+                <span class="fdm-tb-lbl">Options</span>
+              </button>
+              <button type="button" class="fdm-tb-btn anim-sched" data-lp-action="scheduler">
+                <span class="fdm-squircle sq-cyan">
+                  <svg viewBox="0 0 64 64" fill="currentColor">
+                    <path class="lp-sched-ring" d="M59.17 32.02a3.28 3.28 0 0 0-5.66 1.93C50.43 60.29 12.93 59.68 10.55 33.33A21.46 21.46 0 0 1 30.05 10.5a3.26 3.26 0 0 0-.51-6.49C3.06 5.86-5.85 43.21 17.65 56.39c9 4.61 19.18 4.96 27.95.14A28.03 28.03 0 0 0 60 34.46a3.22 3.22 0 0 0-.83-2.44z"/>
+                    <path d="M14.5 32a17.5 17.5 0 1 0 35 0 17.5 17.5 0 0 0-35 0zm18.5-12v9.18A3.04 3.04 0 0 1 34.82 31h6.31a1 1 0 0 1 0 2h-6.31A3 3 0 1 1 31 29.18V20a1 1 0 0 1 2 0z"/>
+                  </svg>
+                </span>
+                <span class="fdm-tb-lbl">Scheduler</span>
+              </button>
+              <button type="button" class="fdm-tb-btn anim-play" id="lpBtnStartQueue" data-lp-action="start-queue">
+                <span class="fdm-squircle sq-green">
+                  <svg class="lp-morph-svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path id="lpMorphQueueL" d="M5.5 4 L13.2 8.4 L13.2 15.6 L5.5 20 Z" />
+                    <path id="lpMorphQueueR" d="M12.8 8.2 L20 12 L20 12 L12.8 15.8 Z" />
+                  </svg>
+                </span>
+                <span class="fdm-tb-lbl">Start Queue</span>
+              </button>
+              <button type="button" class="fdm-tb-btn anim-stop" data-lp-action="stop-all">
+                <span class="fdm-squircle sq-amber">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>
+                </span>
+                <span class="fdm-tb-lbl">Stop Queue</span>
+              </button>
+            </div>
+
+            <form id="lpAddBar" class="fdm-add-bar" hidden>
+              <input id="lpUrlInput" type="url" value="https://cdn.example.com/4k-drone-reel.mp4" placeholder="Paste any video, audio, or file URL..." required />
+              <button type="submit" class="btn btn-primary" style="padding:6px 14px;font-size:0.8rem;border-radius:8px;">Start Download</button>
+              <button type="button" id="lpAddCancel" class="btn btn-glass" style="padding:6px 10px;font-size:0.8rem;border-radius:8px;">✕</button>
+            </form>
+
+            <div class="fdm-body">
+              <aside class="fdm-sidebar" id="lpCategories" aria-label="Categories"></aside>
+              <div class="fdm-main-list">
+                <div class="fdm-table-head">
+                  <span>Source</span><span>File Name</span><span>Size</span><span>Status</span><span>Rate</span>
+                </div>
+                <div id="lpRows" class="fdm-rows"></div>
+              </div>
+            </div>
+
+            <div id="lpOverlay" class="fdm-overlay" hidden></div>
+
+            <div class="fdm-statusbar">
+              <span id="lpStatusLeft">6 downloads</span>
+              <span id="lpStatusRight">1 downloading, 264.8 MB/sec (16x)</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Ad Slot 1 (Ready for Google AdSense / Sponsor) -->
+    <!-- Ad Slot 1 -->
     <div class="container">
       <div class="ad-slot">
-        <!-- Replace this block with your Google AdSense <ins class="adsbygoogle"> snippet -->
-        Sponsored Ad Slot (728×90 / Responsive) — Ready for Google AdSense
+        Sponsored Ad Slot (728×90 / Responsive) — Ready for Ad Integration
       </div>
     </div>
 
-    <!-- Features -->
+    <!-- Bento Features -->
     <section id="features" class="container">
       <div class="section-head">
-        <h2>Engineered for Speed &amp; Creators</h2>
-        <p>Everything you need to grab files, streams, music, and social media clips without bloat.</p>
+        <span class="eyebrow">Capabilities</span>
+        <h2>Engineered for <span class="serif-accent-inline">speed &amp; creators</span></h2>
+        <p>Everything you need to grab files, streams, music, and social media clips with zero bloat.</p>
       </div>
       <div class="grid-3">
         <div class="card">
@@ -244,14 +255,15 @@
     <!-- Interactive Video Trim Demo -->
     <section id="trim-demo" class="container">
       <div class="section-head">
-        <h2>Try the <span class="grad-text">Part of Video (In / Out)</span> Trimmer</h2>
-        <p>Drag the handles below to preview how File Download Manager lets you download only the exact segment you need.</p>
+        <span class="eyebrow">Precision Cutting</span>
+        <h2>Download only the <span class="serif-accent-inline">exact clip</span></h2>
+        <p>Drag the handles below to preview how File Download Manager trims videos before saving.</p>
       </div>
       <div class="demo-box">
         <div class="demo-screen">
           <div class="demo-wave"></div>
           <div class="demo-overlay">
-            <div style="font-size:0.85rem;color:#93c5fd;margin-bottom:4px;">LIVE CLIP PREVIEW</div>
+            <div style="font-size:0.82rem;color:#93c5fd;margin-bottom:4px;font-weight:600;letter-spacing:0.06em;">LIVE CLIP PREVIEW</div>
             <div id="demoScreenTime" style="font-size:1.2rem;font-weight:700;">Selected Clip: 00:15 → 00:45 (00:30)</div>
           </div>
         </div>
@@ -275,6 +287,11 @@
 
     <!-- Browser Extension & Premiere Pro -->
     <section id="extension" class="container">
+      <div class="section-head">
+        <span class="eyebrow">Ecosystem</span>
+        <h2>Seamless browser &amp; <span class="serif-accent-inline">editor workflow</span></h2>
+        <p>Capture streams right from your browser or send trimmed footage directly into Premiere Pro.</p>
+      </div>
       <div class="grid-2">
         <div class="card">
           <div class="card-icon">🌐</div>
@@ -283,7 +300,7 @@
             Captures file downloads automatically, adds a floating <strong>Download this video</strong> button on YouTube, Facebook Feed/Reels, and Instagram,
             and detects playing audio tracks with a clean <strong>Download Audio</strong> bar.
           </p>
-          <ul style="color:var(--muted);font-size:0.9rem;padding-left:18px;margin-bottom:18px;">
+          <ul class="card-list">
             <li>Right-click any link, image, or page to batch-import links</li>
             <li>Passes browser cookies &amp; Referer securely to File Download Manager</li>
             <li>Quick-open the Video Dialog to pick quality or trim In/Out</li>
@@ -298,7 +315,7 @@
             Built specifically for video editors! Paste any URL right inside Premiere Pro, select quality &amp; In/Out timestamps,
             and import the downloaded clip straight into your project bin &amp; timeline.
           </p>
-          <ul style="color:var(--muted);font-size:0.9rem;padding-left:18px;margin-bottom:18px;">
+          <ul class="card-list">
             <li>Zero-friction YouTube / Social clip import into Premiere Pro</li>
             <li>Frame-accurate trim range before downloading</li>
             <li>Adobe After Effects CEP panel currently in development</li>
@@ -308,14 +325,45 @@
       </div>
     </section>
 
+    <!-- FAQ Accordion (Supaste-inspired clean collapsible Q&A) -->
+    <section id="faq" class="container">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>Questions, <span class="serif-accent-inline">answered</span></h2>
+        <p>Everything you might want to know before getting started.</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>How does 16x dynamic segment acceleration work?</summary>
+          <p>File Download Manager splits each download across multiple parallel connections with dynamic work-stealing. When one chunk finishes fast, idle threads immediately help slower segments so your full bandwidth stays saturated.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Which video, music, and social platforms are supported?</summary>
+          <p>Through built-in <strong>yt-dlp</strong>, <strong>gallery-dl</strong>, <strong>FFmpeg</strong>, and our browser network sniffer, you can capture 4K streams, HLS/DASH playlists, Facebook videos/Reels, Instagram posts, and playing audio tracks on sites like Pixabay or Epidemic Sound.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is File Download Manager completely free?</summary>
+          <p>Yes — 100% free with no subscriptions, ads inside the app, or telemetry. If it saves you hours of work, you can support ongoing development (including the upcoming After Effects extension) via the Support section below.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I download only a small clip of a long video?</summary>
+          <p>Yes. Use the built-in <strong>Part of Video (In / Out)</strong> slider in the Video Dialog or Premiere Pro extension to download only the exact seconds or minutes you need without pulling the entire file.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do tool updates stay working when websites change?</summary>
+          <p>The background updater checks official releases for <code>yt-dlp</code>, <code>gallery-dl</code>, and <code>FFmpeg</code> and lets you install updates in one click without interrupting active downloads.</p>
+        </details>
+      </div>
+    </section>
+
     <!-- Reviews -->
     <section id="reviews" class="container">
       <div class="section-head">
-        <h2>User Reviews &amp; Ratings</h2>
+        <span class="eyebrow">Community</span>
+        <h2>Loved by <span class="serif-accent-inline">creators &amp; power users</span></h2>
         <p>Latest 15 community reviews synced via GitHub Discussions — hover any card to pause scrolling.</p>
       </div>
 
-      <!-- Review Totals & Source Badges -->
       <div class="reviews-summary" aria-label="Review statistics and sources">
         <div class="summary-pill">
           <span class="stars-inline">★★★★★</span>
@@ -337,14 +385,12 @@
         </span>
       </div>
 
-      <!-- Moving Hover-Pause Review Marquee -->
       <div id="reviewsMarquee" class="reviews-marquee" aria-label="Latest user reviews">
         <div id="reviewsTrack" class="marquee-track"></div>
       </div>
       <p class="review-hint">Hover over any review to pause • Verified reviews auto-sync from GitHub Discussions (and Chrome Web Store once live)</p>
 
       <div class="grid-2">
-        <!-- Leave a Review -->
         <div class="card">
           <h3 style="margin-bottom:8px;">Leave a Review</h3>
           <p style="margin-bottom:14px;font-size:0.86rem;">Previews instantly above and opens GitHub Discussions so your review appears for everyone.</p>
@@ -365,11 +411,10 @@
               <textarea id="revText" rows="3" placeholder="Share your experience..." required></textarea>
             </div>
             <button type="submit" class="btn btn-primary">Post Review on GitHub →</button>
-            <div id="revStatus" style="margin-top:8px;color:var(--accent-sky);font-size:0.85rem;"></div>
+            <div id="revStatus" style="margin-top:8px;color:var(--accent);font-size:0.85rem;"></div>
           </form>
         </div>
 
-        <!-- Suggestions / Feedback -->
         <div class="card" id="feedback">
           <h3 style="margin-bottom:8px;">Send a Suggestion or Bug Report</h3>
           <p style="margin-bottom:14px;font-size:0.86rem;">Report bugs or request new features directly via GitHub Issues.</p>
@@ -381,7 +426,7 @@
               <textarea id="sugBody" rows="4" placeholder="Describe your suggestion..." required></textarea>
             </div>
             <button type="submit" class="btn btn-glass">Submit via GitHub →</button>
-            <div id="sugStatus" style="margin-top:8px;color:var(--accent-sky);font-size:0.85rem;"></div>
+            <div id="sugStatus" style="margin-top:8px;color:var(--accent);font-size:0.85rem;"></div>
           </form>
         </div>
       </div>
@@ -389,7 +434,7 @@
 
     <!-- Donation -->
     <section id="donate" class="container">
-      <div class="card" style="text-align:center;background:linear-gradient(135deg, rgba(59,130,246,0.14), rgba(139,92,246,0.14));">
+      <div class="card donate-card">
         <h2 style="margin-bottom:10px;">Support File Download Manager ❤️</h2>
         <p style="max-width:600px;margin:0 auto 22px;color:var(--muted);">
           File Download Manager is free and actively maintained. If it saves you time, consider supporting future updates (like the After Effects extension!).
@@ -406,15 +451,16 @@
   <footer>
     <div class="container footer-inner">
       <span>© 2026 File Download Manager. Built with Rust &amp; Love.</span>
-      <div style="display:flex;gap:18px;">
-        <a href="help/">Tutorials</a>
-        <a href="#extension">Extension</a>
+      <div style="display:flex;gap:18px;flex-wrap:wrap;">
+        <a href="help/">Tutorials &amp; Real Screenshots</a>
+        <a href="#faq">FAQ</a>
+        <a href="#extension">Extensions</a>
         <a href="#feedback">Suggestions</a>
         <a href="https://github.com/filedownloadmanager">GitHub</a>
       </div>
     </div>
   </footer>
 
-  <script src="app.js?v=6"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>

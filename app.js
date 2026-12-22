@@ -1,4 +1,24 @@
 (() => {
+  // ---- Global Light / Dark Mode Switcher (dark-blue -> light-blue -> white in Light; midnight in Dark) ----
+  const siteThemeBtn = document.getElementById("siteThemeToggle");
+  const siteThemeIcon = document.getElementById("siteThemeIcon");
+  const siteThemeLabel = document.getElementById("siteThemeLabel");
+  function syncSiteThemeBtn(mode) {
+    if (siteThemeIcon) siteThemeIcon.textContent = mode === "dark" ? "☀️" : "🌙";
+    if (siteThemeLabel) siteThemeLabel.textContent = mode === "dark" ? "Light" : "Dark";
+  }
+  const initMode = document.documentElement.getAttribute("data-theme") || "light";
+  syncSiteThemeBtn(initMode);
+  if (siteThemeBtn) {
+    siteThemeBtn.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      const next = current === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      syncSiteThemeBtn(next);
+      try { localStorage.setItem("fdm_site_theme", next); } catch {}
+    });
+  }
+
   const TOTAL_SEC = 180; // 03:00 sample video
   const inRange = document.getElementById("trimIn");
   const outRange = document.getElementById("trimOut");
