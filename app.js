@@ -7,11 +7,16 @@
     const dark = mode === "dark";
     if (siteThemeIcon) siteThemeIcon.textContent = dark ? "☀️" : "🌙";
     if (siteThemeLabel) siteThemeLabel.textContent = dark ? "Light" : "Dark";
-    const prefix = document.querySelector('link[rel="stylesheet"]')?.getAttribute("href")?.startsWith("../") ? "../" : "";
+    const cssHref = document.querySelector('link[rel="stylesheet"]')?.getAttribute("href") || "";
+    const inSub = cssHref.startsWith("../") || /\/help(\/|$)/.test(location.pathname);
+    const prefix = inSub ? "../" : "";
+    // High contrast logo rule: bright light logo on dark theme, dark logo on light sky theme
+    const contrastLogo = `${prefix}${dark ? "logo.png" : "logo-dark.png"}`;
+    const contrastFav = `${prefix}${dark ? "favicon.ico" : "favicon-dark.ico"}`;
     const fav = document.querySelector('link[rel="icon"]');
-    if (fav) fav.setAttribute("href", `${prefix}${dark ? "favicon-dark.ico" : "favicon.ico"}`);
+    if (fav) fav.setAttribute("href", contrastFav);
     document.querySelectorAll(".brand-logo, .hero-logo-img").forEach((img) => {
-      img.setAttribute("src", `${prefix}${dark ? "logo-dark.png" : "logo.png"}`);
+      img.setAttribute("src", contrastLogo);
     });
   }
   const initMode = document.documentElement.getAttribute("data-theme") || "light";

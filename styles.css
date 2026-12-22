@@ -179,6 +179,7 @@ a {
   letter-spacing: -0.02em;
   color: #fff;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .brand-logo {
@@ -186,6 +187,8 @@ a {
   height: 30px;
   border-radius: 8px;
   object-fit: contain;
+  flex-shrink: 0;
+  display: block;
 }
 
 .nav-links {

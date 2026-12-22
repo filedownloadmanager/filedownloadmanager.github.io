@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Premiere Pro Extension — File Download Manager (100% Free)</title>
+  <link rel="icon" href="favicon-dark.ico" />
+  <meta name="description" content="Free Adobe Premiere Pro extension for File Download Manager: fetch 4K videos, trim In/Out sections before downloading, and import directly into your Project Bin." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("fdm_site_theme");
+        const mode = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", mode);
+      } catch {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css?v=9" />
+</head>
+<body>
+  <div class="sky-backdrop" aria-hidden="true"></div>
+
+  <header class="nav-wrap">
+    <div class="nav-capsule">
+      <a href="./" class="brand">
+        <img src="logo-dark.png" alt="File Download Manager" class="brand-logo" />
+        <span>File Download Manager</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./">Overview</a>
+        <a href="#features">What's Inside</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#install">How to Install</a>
+        <a href="#faq">FAQ</a>
+        <a href="help/">Help</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="siteThemeToggle" class="theme-switch" type="button" aria-label="Toggle Light or Dark mode" title="Switch Light / Dark mode">
+          <span id="siteThemeIcon">🌙</span>
+          <span id="siteThemeLabel">Dark</span>
+        </button>
+        <a href="https://github.com/filedownloadmanager/file-download-manager/releases" class="btn btn-cta">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero container">
+      <div class="hero-logo-wrap" aria-hidden="true">
+        <div class="gemini-blob gemini-blob-1"></div>
+        <div class="gemini-blob gemini-blob-2"></div>
+        <div class="gemini-blob gemini-blob-3"></div>
+        <img src="logo-dark.png" alt="Premiere Pro Extension Logo" class="hero-logo-img" />
+      </div>
+
+      <span class="hero-pill">🎬 Adobe Premiere Pro Extension • 100% Free • After Effects Coming Soon</span>
+      <h1>
+        Fetch, trim &amp; edit<br />
+        <span class="serif-accent">inside Premiere Pro.</span>
+      </h1>
+      <p class="hero-sub">
+        Stop leaving Premiere Pro just to download stock clips, YouTube B-roll, or sound effects. Paste any link inside
+        your editing panel, pick the quality, trim the exact In / Out seconds you want, and import straight into your bin — completely free.
+      </p>
+      <div class="hero-actions">
+        <a href="https://github.com/filedownloadmanager/file-download-manager/releases" class="btn btn-hero-primary">
+          Get Premiere Pro Extension (Free)
+        </a>
+        <a href="https://github.com/filedownloadmanager/file-download-manager/releases" class="btn btn-hero-glass">
+          Download Windows App (x64)
+        </a>
+        <a href="./#extension" class="btn btn-hero-glass">Get Browser Extension</a>
+      </div>
+    </section>
+
+    <section id="features" class="container">
+      <div class="section-head">
+        <span class="eyebrow">Why Editors Love It</span>
+        <h2>Built for <span class="serif-accent-inline">real timelines</span></h2>
+        <p>Every tool you need inside Adobe Premiere Pro without subscriptions, watermarks, or file conversions.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">🎯</div>
+          <h3>In / Out Clip Trimming</h3>
+          <p>Why download a 45-minute podcast when you only need 18 seconds? Set your In &amp; Out range—or click <strong>Use Playhead</strong>—before downloading.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🎞️</div>
+          <h3>Direct Bin &amp; Timeline Import</h3>
+          <p>Finished video and audio tracks land directly inside your active Premiere Pro Project Bin and can auto-insert right at your timeline cursor.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">💎</div>
+          <h3>100% Free &amp; Native Power</h3>
+          <p>Powered by File Download Manager's 16x engine, yt-dlp, and FFmpeg (MP4 H.264 / MP3 / M4A) with zero monthly fees or limits.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="screenshots" class="container">
+      <div class="section-head">
+        <span class="eyebrow">Interface Preview</span>
+        <h2>Extension <span class="serif-accent-inline">screenshots</span></h2>
+        <p>Clean dark &amp; light panel themes that automatically adapt to your Adobe Premiere Pro skin.</p>
+      </div>
+      <div class="card" style="padding:36px 24px;text-align:center;">
+        <div style="font-size:2rem;margin-bottom:10px;">🖼️</div>
+        <h3 style="margin-bottom:8px;">Panel Screenshots Updating Soon</h3>
+        <p style="max-width:560px;margin:0 auto;color:var(--muted);">
+          We are putting the final touches on the Premiere Pro panel interface (including audio trim controls &amp; auto skin-matching icons) and will add live screenshots here shortly.
+        </p>
+      </div>
+    </section>
+
+    <section id="install" class="container">
+      <div class="section-head">
+        <span class="eyebrow">Setup</span>
+        <h2>Up and running in <span class="serif-accent-inline">30 seconds</span></h2>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">1️⃣</div>
+          <h3>Download Package</h3>
+          <p>Download the free Premiere Pro extension folder from File Download Manager's latest release.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">2️⃣</div>
+          <h3>Copy to CEP Extensions</h3>
+          <p>Place the folder inside <code>%AppData%\Adobe\CEP\extensions\</code> on Windows (or <code>~/Library/Application Support/Adobe/CEP/extensions/</code> on macOS).</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">3️⃣</div>
+          <h3>Open in Premiere Pro</h3>
+          <p>Launch Adobe Premiere Pro and open <strong>Window → Extensions → Mister Download Manager</strong>. Adobe After Effects support is coming soon!</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="container">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>Common <span class="serif-accent-inline">questions</span></h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Is the Adobe Premiere Pro extension free?</summary>
+          <p>Yes — 100% free with zero subscriptions, trial expirations, or account locks.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does it adapt to Premiere Pro's Light and Dark themes?</summary>
+          <p>Yes. The panel listens to Premiere Pro's workspace skin brightness and automatically switches both panel styling and toolbar icons between Light and Dark modes.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Will Adobe After Effects be supported too?</summary>
+          <p>Yes! An After Effects CEP extension with the same clip-trimming and direct project import workflow is next on the roadmap.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 File Download Manager. Built with Rust &amp; Love.</span>
+      <div style="display:flex;gap:18px;flex-wrap:wrap;">
+        <a href="./">Main App Page</a>
+        <a href="help/">Tutorials &amp; Help</a>
+        <a href="help/premiere-pro.html">Premiere Guide</a>
+        <a href="https://github.com/filedownloadmanager">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js?v=9"></script>
+</body>
+</html>
