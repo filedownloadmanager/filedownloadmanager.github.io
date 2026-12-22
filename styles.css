@@ -997,6 +997,42 @@ footer {
   100% { transform: rotate(360deg); }
 }
 
+/* Smooth Play <-> Pause morph bars (pure CSS clip-path + cubic easing) */
+.lp-morph-icon {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  display: inline-block;
+}
+
+.lp-morph-icon .lp-bar {
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  will-change: clip-path, transform, filter;
+  transition:
+    clip-path 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* State 0: Play triangle split seamlessly into left + right halves */
+.lp-morph-icon .lp-bar-l {
+  clip-path: polygon(16% 8%, 55% 30%, 55% 70%, 16% 92%);
+}
+
+.lp-morph-icon .lp-bar-r {
+  clip-path: polygon(53% 29%, 92% 50%, 92% 50%, 53% 71%);
+}
+
+/* State 1: Pause (two clean vertical rounded bars) */
+.lp-morph-icon.is-playing .lp-bar-l {
+  clip-path: polygon(16% 12%, 42% 12%, 42% 88%, 16% 88%);
+}
+
+.lp-morph-icon.is-playing .lp-bar-r {
+  clip-path: polygon(58% 12%, 84% 12%, 84% 88%, 58% 88%);
+}
+
 @keyframes lpPlayRipple {
   0% { opacity: 0.8; transform: scale(1); }
   75% { opacity: 0; transform: scale(1.28); }
@@ -1165,7 +1201,16 @@ footer {
 .fdm-prog-fill {
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #0071e3, #06b6d4);
+  background: linear-gradient(90deg, #0071e3, #06b6d4, #38bdf8);
+  background-size: 200% 100%;
+  will-change: width;
+  transition: width 0.14s linear;
+  animation: lpBarShimmer 1.6s linear infinite;
+}
+
+@keyframes lpBarShimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
 }
 
 .fdm-statusbar {

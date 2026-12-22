@@ -84,16 +84,19 @@
     ];
 
     let lpItems = [
-      { id: 1, source: "Web", name: "ubuntu-26.04-desktop-amd64.iso", size: "6.00 GB", pct: 24.5, state: "downloading", rate: "4.12 MB/s", cat: "programs" },
-      { id: 2, source: "Web", name: "big-buck-bunny-1080p.mp4", size: "180.0 MB", pct: 100, state: "complete", rate: "", cat: "video" },
-      { id: 3, source: "Web", name: "project-report-2026.pdf", size: "4.00 MB", pct: 100, state: "complete", rate: "", cat: "documents" },
-      { id: 4, source: "Web", name: "holiday-photos.zip", size: "64.0 MB", pct: 100, state: "complete", rate: "", cat: "compressed" },
-      { id: 5, source: "Web", name: "podcast-episode-42.mp3", size: "38.0 MB", pct: 100, state: "complete", rate: "", cat: "music" },
-      { id: 6, source: "Torrent", name: "archlinux-2026-x86_64.iso", size: "1.12 GB", pct: 62.0, state: "paused", rate: "Paused", cat: "torrents" }
+      { id: 1, source: "Web", name: "ubuntu-26.04-desktop-amd64.iso", size: "6.00 GB", pct: 24.5, state: "downloading", baseRate: 58.4, rate: "58.4 MB/s", cat: "programs" },
+      { id: 2, source: "Web", name: "big-buck-bunny-1080p.mp4", size: "180.0 MB", pct: 100, state: "complete", baseRate: 0, rate: "", cat: "video" },
+      { id: 3, source: "Web", name: "project-report-2026.pdf", size: "4.00 MB", pct: 100, state: "complete", baseRate: 0, rate: "", cat: "documents" },
+      { id: 4, source: "Web", name: "holiday-photos.zip", size: "64.0 MB", pct: 100, state: "complete", baseRate: 0, rate: "", cat: "compressed" },
+      { id: 5, source: "Web", name: "podcast-episode-42.mp3", size: "38.0 MB", pct: 100, state: "complete", baseRate: 0, rate: "", cat: "music" },
+      { id: 6, source: "Torrent", name: "archlinux-2026-x86_64.iso", size: "1.12 GB", pct: 62.0, state: "paused", baseRate: 46.8, rate: "Paused", cat: "torrents" }
     ];
     let lpCat = "all";
     let lpSelected = 1;
     let lpNextId = 7;
+    const lpMorphResume = document.getElementById("lpMorphResume");
+    const lpMorphQueue = document.getElementById("lpMorphQueue");
+    const lpRowDom = new Map();
 
     // Default to Android/Mobile view automatically on phone screens
     if (window.innerWidth <= 760) {
@@ -112,9 +115,25 @@
 
     function syncToolbarButtons() {
       const sel = lpItems.find((x) => x.id === lpSelected);
-      if (lpBtnResume) lpBtnResume.disabled = !sel || sel.state === "downloading" || sel.state === "complete";
-      if (lpBtnStop) lpBtnStop.disabled = !sel || sel.state !== "downloading";
+      const selPlaying = Boolean(sel && sel.state === "downloading");
+      const anyPlaying = lpItems.some((x) => x.state === "downloading");
+      if (lpBtnResume) lpBtnResume.disabled = !sel || sel.state === "complete";
+      if (lpMorphResume) lpMorphResume.classList.toggle("is-playing", selPlaying);
+      if (lpMorphQueue) lpMorphQueue.classList.toggle("is-playing", anyPlaying);
+      if (lpBtnStop) lpBtnStop.disabled = !selPlaying;
       if (lpBtnDelete) lpBtnDelete.disabled = !sel;
+    }
+
+    function updateStatusTotals() {
+      const shown = filterItems(lpCat);
+      const active = lpItems.filter((x) => x.state === "downloading");
+      if (lpStatusLeft) lpStatusLeft.textContent = `${shown.length} downloads`;
+      if (lpStatusRight) {
+        const totalRate = active.reduce((sum, it) => sum + (parseFloat(it.rate) || it.baseRate || 52.0), 0);
+        lpStatusRight.textContent = active.length
+          ? `${active.length} downloading, ${totalRate.toFixed(1)} MB/sec (16x)`
+          : "Queue idle";
+      }
     }
 
     function renderLivePreview() {
@@ -139,6 +158,7 @@
 
       const shown = filterItems(lpCat);
       lpRowsEl.replaceChildren();
+      lpRowDom.clear();
       if (shown.length === 0) {
         const empty = document.createElement("div");
         empty.style.cssText = "padding:32px;text-align:center;color:var(--fdm-muted);font-size:0.84rem;";
@@ -162,13 +182,14 @@
           const nameWrap = document.createElement("div");
           nameWrap.className = "fdm-fname";
           nameWrap.textContent = it.name;
+          let fillEl = null;
           if (it.state !== "complete") {
             const track = document.createElement("div");
             track.className = "fdm-prog-track";
-            const fill = document.createElement("div");
-            fill.className = "fdm-prog-fill";
-            fill.style.width = `${Math.min(100, it.pct).toFixed(1)}%`;
-            track.appendChild(fill);
+            fillEl = document.createElement("div");
+            fillEl.className = "fdm-prog-fill";
+            fillEl.style.width = `${Math.min(100, it.pct).toFixed(1)}%`;
+            track.appendChild(fillEl);
             nameWrap.appendChild(track);
           }
 
@@ -187,16 +208,11 @@
 
           row.append(srcWrap, nameWrap, size, status, rate);
           lpRowsEl.appendChild(row);
+          lpRowDom.set(it.id, { fillEl, status, rate });
         }
       }
 
-      const active = lpItems.filter((x) => x.state === "downloading");
-      if (lpStatusLeft) lpStatusLeft.textContent = `${shown.length} downloads`;
-      if (lpStatusRight) {
-        lpStatusRight.textContent = active.length
-          ? `${active.length} downloading, ${(active.length * 4.12).toFixed(2)} MB/sec`
-          : "Queue idle";
-      }
+      updateStatusTotals();
       syncToolbarButtons();
     }
 
@@ -279,14 +295,20 @@
           if (!lpAddBar.hidden && lpUrlInput) lpUrlInput.focus();
         } else if (act === "add-torrent") {
           const id = lpNextId++;
-          lpItems.unshift({ id, source: "Torrent", name: `fedora-workstation-${id}.torrent`, size: "2.10 GB", pct: 8.0, state: "downloading", rate: "6.45 MB/s", cat: "torrents" });
+          lpItems.unshift({ id, source: "Torrent", name: `fedora-workstation-${id}.torrent`, size: "2.10 GB", pct: 8.0, state: "downloading", baseRate: 52.4, rate: "52.4 MB/s", cat: "torrents" });
           lpSelected = id;
           renderLivePreview();
         } else if (act === "resume") {
           const it = lpItems.find((x) => x.id === lpSelected);
           if (it && it.state !== "complete") {
-            it.state = "downloading";
-            it.rate = "4.85 MB/s";
+            if (it.state === "downloading") {
+              it.state = "paused";
+              it.rate = "Paused";
+            } else {
+              it.state = "downloading";
+              it.baseRate = it.baseRate || 64.8;
+              it.rate = `${it.baseRate.toFixed(1)} MB/s`;
+            }
           }
           renderLivePreview();
         } else if (act === "stop") {
@@ -300,7 +322,18 @@
           lpItems.forEach((x) => { if (x.state === "downloading") { x.state = "paused"; x.rate = "Paused"; } });
           renderLivePreview();
         } else if (act === "start-queue") {
-          lpItems.forEach((x) => { if (x.state === "paused") { x.state = "downloading"; x.rate = "5.20 MB/s"; } });
+          const anyActive = lpItems.some((x) => x.state === "downloading");
+          if (anyActive) {
+            lpItems.forEach((x) => { if (x.state === "downloading") { x.state = "paused"; x.rate = "Paused"; } });
+          } else {
+            lpItems.forEach((x) => {
+              if (x.state === "paused") {
+                x.state = "downloading";
+                x.baseRate = x.baseRate || 56.2;
+                x.rate = `${x.baseRate.toFixed(1)} MB/s`;
+              }
+            });
+          }
           renderLivePreview();
         } else if (act === "delete") {
           lpItems = lpItems.filter((x) => x.id !== lpSelected);
@@ -320,7 +353,7 @@
         const raw = lpUrlInput.value.trim();
         const fname = raw.split("/").pop()?.split("?")[0] || `download-${lpNextId}.mp4`;
         const id = lpNextId++;
-        lpItems.unshift({ id, source: "Web", name: fname, size: "142.0 MB", pct: 4.0, state: "downloading", rate: "7.80 MB/s", cat: "video" });
+        lpItems.unshift({ id, source: "Web", name: fname, size: "142.0 MB", pct: 4.0, state: "downloading", baseRate: 72.6, rate: "72.6 MB/s", cat: "video" });
         lpSelected = id;
         lpAddBar.hidden = true;
         renderLivePreview();
@@ -339,20 +372,46 @@
     });
 
     renderLivePreview();
-    setInterval(() => {
-      let changed = false;
-      for (const it of lpItems) {
-        if (it.state === "downloading") {
-          it.pct = Math.min(100, it.pct + 1.4);
+    let lastRaf = performance.now();
+    let lastRateTick = lastRaf;
+    function tickLiveProgress(now) {
+      const dt = Math.min(0.1, Math.max(0, (now - lastRaf) / 1000));
+      lastRaf = now;
+      let completedNow = false;
+      const updateRates = now - lastRateTick >= 350;
+      if (updateRates) lastRateTick = now;
+
+      if (!lpWindow.hidden) {
+        for (const it of lpItems) {
+          if (it.state !== "downloading") continue;
+          it.pct = Math.min(100, it.pct + dt * 3.8);
+          if (updateRates) {
+            const jitter = Math.sin(now * 0.004 + it.id) * 3.4;
+            const spd = Math.max(38.0, (it.baseRate || 58.4) + jitter);
+            it.rate = `${spd.toFixed(1)} MB/s`;
+          }
           if (it.pct >= 100) {
             it.state = "complete";
             it.rate = "";
+            completedNow = true;
+          } else {
+            const dom = lpRowDom.get(it.id);
+            if (dom) {
+              if (dom.fillEl) dom.fillEl.style.width = `${it.pct.toFixed(2)}%`;
+              dom.status.textContent = `${it.pct.toFixed(1)}%`;
+              if (updateRates) dom.rate.textContent = it.rate;
+            }
           }
-          changed = true;
+        }
+        if (completedNow) {
+          renderLivePreview();
+        } else if (updateRates) {
+          updateStatusTotals();
         }
       }
-      if (changed && !lpWindow.hidden) renderLivePreview();
-    }, 900);
+      requestAnimationFrame(tickLiveProgress);
+    }
+    requestAnimationFrame(tickLiveProgress);
   }
 
   // Suggestions / Feedback -> opens pre-filled GitHub Issue

@@ -106,7 +106,10 @@
             </button>
             <button type="button" class="fdm-tb-btn anim-play" id="lpBtnResume" data-lp-action="resume">
               <span class="fdm-squircle sq-green">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+                <span class="lp-morph-icon" id="lpMorphResume" aria-hidden="true">
+                  <span class="lp-bar lp-bar-l"></span>
+                  <span class="lp-bar lp-bar-r"></span>
+                </span>
               </span>
               <span class="fdm-tb-lbl">Resume</span>
             </button>
@@ -143,9 +146,12 @@
               </span>
               <span class="fdm-tb-lbl">Scheduler</span>
             </button>
-            <button type="button" class="fdm-tb-btn anim-play" data-lp-action="start-queue">
+            <button type="button" class="fdm-tb-btn anim-play" id="lpBtnStartQueue" data-lp-action="start-queue">
               <span class="fdm-squircle sq-green">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+                <span class="lp-morph-icon" id="lpMorphQueue" aria-hidden="true">
+                  <span class="lp-bar lp-bar-l"></span>
+                  <span class="lp-bar lp-bar-r"></span>
+                </span>
               </span>
               <span class="fdm-tb-lbl">Start Queue</span>
             </button>
