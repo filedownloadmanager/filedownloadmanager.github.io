@@ -1,23 +1,56 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Adobe Premiere Pro Extension — File Download Manager</title>
-  <link rel="stylesheet" href="../styles.css" />
+  <link rel="icon" href="../favicon-dark.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("fdm_site_theme");
+        const mode = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", mode);
+      } catch {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css?v=8" />
 </head>
 <body>
-  <div class="bg-glow"></div>
-  <header class="nav">
-    <div class="container nav-inner">
-      <a href="../" class="brand"><span class="brand-logo">↓</span><span>File Download Manager</span></a>
-      <nav class="nav-links"><a href="../">Home</a><a href="./">All Tutorials</a></nav>
+  <div class="sky-backdrop sky-subpage" aria-hidden="true"></div>
+  <header class="nav-wrap">
+    <div class="nav-capsule">
+      <a href="../" class="brand">
+        <img src="../logo-dark.png" alt="File Download Manager" class="brand-logo" />
+        <span>File Download Manager</span>
+      </a>
+      <nav class="nav-links" aria-label="Help Navigation">
+        <a href="../">Home</a>
+        <a href="./">All Tutorials</a>
+        <a href="video.html">Video & Trimming</a>
+        <a href="browser-help.html">Extension</a>
+        <a href="queues-and-scheduler.html">Queues (Q)</a>
+        <a href="options.html">Settings</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="siteThemeToggle" class="theme-switch" type="button" aria-label="Toggle Light or Dark mode" title="Switch Light / Dark mode">
+          <span id="siteThemeIcon">🌙</span>
+          <span id="siteThemeLabel">Dark</span>
+        </button>
+        <a href="https://github.com/filedownloadmanager/file-download-manager/releases" class="btn btn-cta">Download</a>
+      </div>
     </div>
   </header>
-  <main class="container" style="padding:56px 0;max-width:820px;">
-    <h1 style="margin-bottom:14px;">Adobe Premiere Pro Extension <span class="badge-soon">After Effects Coming Soon</span></h1>
-    <p style="color:var(--muted);margin-bottom:28px;">Built for video editors: search, trim, download, and import clips directly into your Premiere Pro project bin without leaving your workspace.</p>
-    <div class="card" style="margin-bottom:20px;">
+  <section class="sub-hero container">
+    <span class="hero-pill">File Download Manager Documentation</span>
+    <h1>Adobe Premiere Pro <span class="serif-accent">Extension</span></h1>
+    <p>Download and trim clips straight into your Premiere Pro project bin (After Effects coming soon).</p>
+  </section>
+  <main class="container sub-main" style="max-width:860px;">
+<div class="card" style="margin-bottom:20px;">
       <h3>1. Paste URL &amp; Choose Quality</h3>
       <p>Open the File Download Manager panel inside Premiere Pro (Window → Extensions), paste any video or audio URL, and select your desired resolution or format.</p>
     </div>
@@ -30,5 +63,9 @@
       <p>Once downloaded, the clip imports straight into your Premiere Pro project bin—completely free.</p>
     </div>
   </main>
+  <footer class="container" style="padding:28px 0 44px;text-align:center;color:var(--muted);font-size:0.86rem;border-top:1px solid var(--card-border);">
+    <p>File Download Manager • 100% Free &amp; Open Guides • <a href="../" style="color:var(--accent);font-weight:600;">Back to Home</a></p>
+  </footer>
+  <script src="../app.js?v=8"></script>
 </body>
 </html>

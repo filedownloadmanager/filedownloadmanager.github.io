@@ -1,12 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tutorials &amp; Interactive Guide — File Download Manager</title>
   <link rel="icon" href="../favicon-dark.ico" />
-  <link rel="stylesheet" href="../styles.css" />
-  <style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("fdm_site_theme");
+        const mode = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", mode);
+      } catch {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css?v=8" />
+<style>
     .walkthrough {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -82,33 +94,37 @@
   </style>
 </head>
 <body>
-  <div class="bg-glow">
-    <div class="orb orb-blue"></div>
-    <div class="orb orb-purple"></div>
-  </div>
-  <header class="nav">
-    <div class="container nav-inner">
+  <div class="sky-backdrop sky-subpage" aria-hidden="true"></div>
+  <header class="nav-wrap">
+    <div class="nav-capsule">
       <a href="../" class="brand">
-        <img src="../logo-dark.png" alt="File Download Manager" class="brand-logo" style="background:none;object-fit:contain;" />
+        <img src="../logo-dark.png" alt="File Download Manager" class="brand-logo" />
         <span>File Download Manager</span>
       </a>
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="Help Navigation">
         <a href="../">Home</a>
-        <a href="video.html">Video &amp; Trimming</a>
-        <a href="browser-help.html">Browser Extension</a>
-        <a href="queues-and-scheduler.html">Queues &amp; Q</a>
+        <a href="./" style="color:#fff;font-weight:700">All Tutorials</a>
+        <a href="video.html">Video & Trimming</a>
+        <a href="browser-help.html">Extension</a>
+        <a href="queues-and-scheduler.html">Queues (Q)</a>
         <a href="options.html">Settings</a>
       </nav>
+      <div class="nav-actions">
+        <button id="siteThemeToggle" class="theme-switch" type="button" aria-label="Toggle Light or Dark mode" title="Switch Light / Dark mode">
+          <span id="siteThemeIcon">🌙</span>
+          <span id="siteThemeLabel">Dark</span>
+        </button>
+        <a href="https://github.com/filedownloadmanager/file-download-manager/releases" class="btn btn-cta">Download</a>
+      </div>
     </div>
   </header>
-
-  <main class="container" style="padding:56px 0;" id="tutorials">
-    <div class="section-head">
-      <h1>Visual <span class="grad-text">Tutorials &amp; App Tour</span></h1>
-      <p>Real screenshots and step-by-step explanations of File Download Manager's core tools: multi-thread downloads, video trimming, Queues (Q), and settings.</p>
-    </div>
-
-    <div class="card" style="margin-bottom:28px;padding:20px;">
+  <section class="sub-hero container">
+    <span class="hero-pill">File Download Manager Documentation</span>
+    <h1>Visual Tutorials &amp; <span class="serif-accent">App Tour</span></h1>
+    <p>Real screenshots and step-by-step explanations of File Download Manager's core tools: multi-thread downloads, video trimming, Queues (Q), and settings.</p>
+  </section>
+  <main class="container sub-main" style="max-width:1060px;">
+<div class="card" style="margin-bottom:28px;padding:20px;">
       <img src="images/main-window.png" alt="File Download Manager Main Window" style="width:100%;border-radius:12px;border:1px solid var(--card-border);margin-bottom:16px;" />
       <h3>Main Workspace &amp; Categories</h3>
       <p>Manage all your downloads from one clean window. Filter instantly by category (Compressed, Documents, Music, Programs, Video, Torrents), inspect live transfer rates in the table, or manage queued batches in <strong>Queues (Q)</strong>.</p>
@@ -195,5 +211,9 @@
       </a>
     </div>
   </main>
+  <footer class="container" style="padding:28px 0 44px;text-align:center;color:var(--muted);font-size:0.86rem;border-top:1px solid var(--card-border);">
+    <p>File Download Manager • 100% Free &amp; Open Guides • <a href="../" style="color:var(--accent);font-weight:600;">Back to Home</a></p>
+  </footer>
+  <script src="../app.js?v=8"></script>
 </body>
 </html>

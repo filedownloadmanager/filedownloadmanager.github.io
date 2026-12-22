@@ -23,14 +23,15 @@ html[data-theme="light"] {
   --demo-bg: linear-gradient(180deg, #ffffff, #f8fafc);
   --demo-screen: linear-gradient(135deg, #0b2447, #19549c, #2f80ed);
   --hero-text: #ffffff;
-  --hero-sub: rgba(226, 240, 255, 0.9);
+  --hero-sub: rgba(235, 246, 255, 0.94);
   --sky-grad: linear-gradient(
     180deg,
-    #061634 0%,
-    #0d326c 26%,
-    #256ec2 52%,
-    #78beff 74%,
-    #dbeeff 89%,
+    #0042c7 0%,
+    #0066eb 22%,
+    #0a84ff 44%,
+    #4eb5ff 64%,
+    #a4dcff 82%,
+    #e5f5ff 93%,
     #ffffff 100%
   );
   --radius: 20px;
@@ -63,10 +64,10 @@ html[data-theme="dark"] {
   --hero-sub: rgba(203, 213, 225, 0.88);
   --sky-grad: linear-gradient(
     180deg,
-    #030917 0%,
-    #091e42 26%,
-    #11376e 50%,
-    #0e2447 72%,
+    #001e63 0%,
+    #033491 26%,
+    #074ab5 48%,
+    #0a2858 76%,
     #080c16 100%
   );
   --radius: 20px;
@@ -98,10 +99,41 @@ body {
   top: 0;
   left: 0;
   right: 0;
-  height: 1080px;
+  height: 1140px;
   background: var(--sky-grad);
   z-index: -1;
   pointer-events: none;
+}
+
+.sky-backdrop.sky-subpage {
+  height: 430px;
+}
+
+/* Subpages (Help / Tutorials) shared hero & spacing */
+.sub-hero {
+  padding: 48px 0 26px;
+  text-align: center;
+  color: #ffffff;
+}
+
+.sub-hero h1 {
+  font-size: clamp(2rem, 4.2vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.sub-hero p {
+  max-width: 640px;
+  margin: 0 auto 20px;
+  color: rgba(235, 246, 255, 0.92);
+  font-size: 1.02rem;
+}
+
+.sub-main {
+  padding: 16px 0 72px;
 }
 
 a {
@@ -250,25 +282,52 @@ a {
 }
 
 .btn-hero-primary {
-  background: #ffffff;
-  color: #071e46;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+  background: #0b0d12;
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 14px 32px rgba(0, 14, 48, 0.34);
 }
 
 .btn-hero-primary:hover {
-  background: #f0f7ff;
+  background: #171b24;
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 16px 36px rgba(0, 14, 48, 0.42);
 }
 
+/* Optimized Apple-style Liquid Glass button (static GPU backdrop + specular rim) */
 .btn-hero-glass {
-  background: rgba(255, 255, 255, 0.15);
-  border-color: rgba(255, 255, 255, 0.28);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0.14) 55%,
+    rgba(255, 255, 255, 0.2) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.56);
   color: #ffffff;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  text-shadow: 0 1px 2px rgba(0, 24, 72, 0.28);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.72),
+    inset 0 -1.5px 2px rgba(255, 255, 255, 0.22),
+    0 10px 26px rgba(0, 32, 92, 0.2);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  will-change: transform;
 }
 
 .btn-hero-glass:hover {
-  background: rgba(255, 255, 255, 0.25);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.44) 0%,
+    rgba(255, 255, 255, 0.22) 55%,
+    rgba(255, 255, 255, 0.28) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.75);
 }
 
 /* Hero Typography & Supaste Editorial Serif */
@@ -889,80 +948,72 @@ footer {
   .nav-links { display: none; }
 }
 
-/* Gemini-style dynamic multi-color aurora logo showcase above hero pill */
+/* Gemini-style ambient blurred color shapes moving softly directly behind the bare logo */
 .hero-logo-wrap {
   position: relative;
-  width: 112px;
-  height: 112px;
-  margin: 0 auto 24px;
+  width: 124px;
+  height: 124px;
+  margin: 0 auto 22px;
   display: grid;
   place-items: center;
 }
 
-.hero-logo-aura {
+.gemini-blob {
   position: absolute;
-  inset: -26px;
   border-radius: 50%;
-  background: conic-gradient(
-    from 0deg,
-    rgba(0, 113, 227, 0.72),
-    rgba(56, 189, 248, 0.72),
-    rgba(139, 92, 246, 0.72),
-    rgba(236, 72, 153, 0.62),
-    rgba(6, 182, 212, 0.72),
-    rgba(0, 113, 227, 0.72)
-  );
-  filter: blur(22px);
-  opacity: 0.85;
-  animation: geminiAuraSpin 7s linear infinite;
+  filter: blur(26px);
+  pointer-events: none;
   will-change: transform;
 }
 
-.hero-logo-ring {
-  position: absolute;
-  inset: -3px;
-  border-radius: 28px;
-  padding: 2px;
-  background: conic-gradient(
-    from 180deg,
-    #38bdf8,
-    #818cf8,
-    #e879f9,
-    #06b6d4,
-    #38bdf8
-  );
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0.9;
-  animation: geminiAuraSpin 9s linear infinite reverse;
+.gemini-blob-1 {
+  width: 112px;
+  height: 112px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.85) 0%, rgba(56, 189, 248, 0) 72%);
+  animation: geminiDriftA 8s ease-in-out infinite alternate;
 }
 
-.hero-logo-card {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  height: 100%;
-  border-radius: 26px;
-  background: rgba(15, 20, 38, 0.78);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  display: grid;
-  place-items: center;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 16px 40px rgba(0, 0, 0, 0.35);
+.gemini-blob-2 {
+  width: 108px;
+  height: 108px;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.78) 0%, rgba(168, 85, 247, 0) 72%);
+  animation: geminiDriftB 9.5s ease-in-out infinite alternate;
+}
+
+.gemini-blob-3 {
+  width: 96px;
+  height: 96px;
+  background: radial-gradient(circle, rgba(45, 212, 191, 0.72) 0%, rgba(45, 212, 191, 0) 72%);
+  animation: geminiDriftC 7s ease-in-out infinite alternate;
 }
 
 .hero-logo-img {
-  width: 72px;
-  height: 72px;
+  position: relative;
+  z-index: 2;
+  width: 92px;
+  height: 92px;
   object-fit: contain;
-  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
+  border-radius: 22px;
+  filter: drop-shadow(0 12px 24px rgba(0, 18, 60, 0.35));
 }
 
-@keyframes geminiAuraSpin {
-  0% { transform: rotate(0deg) scale(1); }
-  50% { transform: rotate(180deg) scale(1.06); }
-  100% { transform: rotate(360deg) scale(1); }
+@keyframes geminiDriftA {
+  0% { transform: translate3d(-18px, -12px, 0) scale(1); }
+  100% { transform: translate3d(20px, 14px, 0) scale(1.16); }
+}
+
+@keyframes geminiDriftB {
+  0% { transform: translate3d(20px, -10px, 0) scale(1.12); }
+  100% { transform: translate3d(-20px, 16px, 0) scale(0.94); }
+}
+
+@keyframes geminiDriftC {
+  0% { transform: translate3d(-10px, 18px, 0) scale(0.96); }
+  100% { transform: translate3d(14px, -16px, 0) scale(1.14); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gemini-blob { animation: none; }
 }
 
 /* Interactive Live App Preview (Desktop UI responsive across devices) */
