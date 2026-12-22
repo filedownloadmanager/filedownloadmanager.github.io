@@ -6,7 +6,7 @@
   <title>File Download Manager — Fast Multi-Thread & Video/Audio Downloader</title>
   <link rel="icon" href="favicon-dark.ico" />
   <meta name="description" content="Download files, 4K videos, trimmed video clips, audio tracks, and torrents at maximum speed with Browser & Premiere Pro extensions." />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
   <div class="bg-glow">
@@ -37,6 +37,13 @@
   <main id="top">
     <!-- Hero -->
     <section class="hero container">
+      <div class="hero-logo-wrap" aria-hidden="true">
+        <div class="hero-logo-aura"></div>
+        <div class="hero-logo-ring"></div>
+        <div class="hero-logo-card">
+          <img src="logo-dark.png" alt="File Download Manager Logo" class="hero-logo-img" />
+        </div>
+      </div>
       <span class="pill">⚡ 100% Free • 16x Acceleration • Built-in yt-dlp, gallery-dl &amp; FFmpeg</span>
       <h1>Download Everything Faster.<br /><span class="grad-text">Trim, Capture &amp; Edit Instantly.</span></h1>
       <p>
@@ -48,28 +55,20 @@
         <a href="#extension" class="btn btn-glass">Get Browser Extension</a>
         <a href="help/" class="btn btn-glass">Read Tutorials</a>
       </div>
-      <!-- Interactive Live App Preview (Desktop & Android/Mobile views + Real Capture toggle) -->
+      <!-- Interactive Live App Preview (Desktop UI responsive across desktop & mobile screens) -->
       <div class="live-preview-shell" id="livePreviewSection">
         <div class="live-preview-bar">
           <span class="live-status-chip">
             <span class="live-dot"></span>
-            Interactive Live App Preview
+            Interactive Live Preview — Try clicking categories, downloads &amp; toolbar buttons
           </span>
-          <div class="live-controls" role="group" aria-label="Preview display modes">
-            <button type="button" class="lp-toggle active" data-lp-view="desktop">🖥 Desktop</button>
-            <button type="button" class="lp-toggle" data-lp-view="mobile">📱 Android / Mobile</button>
-            <button type="button" class="lp-toggle" data-lp-view="capture">📷 Real Capture</button>
+          <div class="live-controls" role="group" aria-label="Preview display theme">
             <button type="button" class="lp-toggle" id="lpThemeBtn" title="Switch preview Light / Dark">🌙 Dark</button>
           </div>
         </div>
 
-        <!-- Static Real Offscreen Capture View (toggled on click) -->
-        <div id="lpCaptureView" class="lp-capture-wrap" hidden>
-          <img src="help/images/main-window.png" alt="Real File Download Manager Windows Capture" />
-        </div>
-
-        <!-- Interactive Live Window -->
-        <div id="lpWindow" class="fdm-window fdm-dark" data-view="desktop" aria-label="Interactive File Download Manager Preview">
+        <div class="fdm-scroll-wrap">
+          <div id="lpWindow" class="fdm-window fdm-dark" aria-label="Interactive File Download Manager Preview">
           <!-- Titlebar -->
           <div class="fdm-titlebar">
             <div class="fdm-title-left">
@@ -106,10 +105,10 @@
             </button>
             <button type="button" class="fdm-tb-btn anim-play" id="lpBtnResume" data-lp-action="resume">
               <span class="fdm-squircle sq-green">
-                <span class="lp-morph-icon" id="lpMorphResume" aria-hidden="true">
-                  <span class="lp-bar lp-bar-l"></span>
-                  <span class="lp-bar lp-bar-r"></span>
-                </span>
+                <svg class="lp-morph-svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path id="lpMorphResumeL" d="M5.5 4 L13.2 8.4 L13.2 15.6 L5.5 20 Z" />
+                  <path id="lpMorphResumeR" d="M12.8 8.2 L20 12 L20 12 L12.8 15.8 Z" />
+                </svg>
               </span>
               <span class="fdm-tb-lbl">Resume</span>
             </button>
@@ -148,10 +147,10 @@
             </button>
             <button type="button" class="fdm-tb-btn anim-play" id="lpBtnStartQueue" data-lp-action="start-queue">
               <span class="fdm-squircle sq-green">
-                <span class="lp-morph-icon" id="lpMorphQueue" aria-hidden="true">
-                  <span class="lp-bar lp-bar-l"></span>
-                  <span class="lp-bar lp-bar-r"></span>
-                </span>
+                <svg class="lp-morph-svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path id="lpMorphQueueL" d="M5.5 4 L13.2 8.4 L13.2 15.6 L5.5 20 Z" />
+                  <path id="lpMorphQueueR" d="M12.8 8.2 L20 12 L20 12 L12.8 15.8 Z" />
+                </svg>
               </span>
               <span class="fdm-tb-lbl">Start Queue</span>
             </button>
@@ -186,8 +185,9 @@
 
           <!-- Status Bar -->
           <div class="fdm-statusbar">
-            <span id="lpStatusLeft">7 downloads</span>
-            <span id="lpStatusRight">1 downloading, 3.9 MB/sec</span>
+            <span id="lpStatusLeft">6 downloads</span>
+            <span id="lpStatusRight">1 downloading, 258.4 MB/sec</span>
+          </div>
           </div>
         </div>
       </div>
@@ -415,6 +415,6 @@
     </div>
   </footer>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

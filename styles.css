@@ -741,9 +741,85 @@ footer {
   .nav-links { display: none; }
 }
 
-/* Interactive Live App Preview (Desktop & Android/Mobile) */
+/* Gemini-style dynamic multi-color aurora logo showcase above hero pill */
+.hero-logo-wrap {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  margin: 0 auto 24px;
+  display: grid;
+  place-items: center;
+}
+
+.hero-logo-aura {
+  position: absolute;
+  inset: -26px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(0, 113, 227, 0.72),
+    rgba(56, 189, 248, 0.72),
+    rgba(139, 92, 246, 0.72),
+    rgba(236, 72, 153, 0.62),
+    rgba(6, 182, 212, 0.72),
+    rgba(0, 113, 227, 0.72)
+  );
+  filter: blur(22px);
+  opacity: 0.85;
+  animation: geminiAuraSpin 7s linear infinite;
+  will-change: transform;
+}
+
+.hero-logo-ring {
+  position: absolute;
+  inset: -3px;
+  border-radius: 28px;
+  padding: 2px;
+  background: conic-gradient(
+    from 180deg,
+    #38bdf8,
+    #818cf8,
+    #e879f9,
+    #06b6d4,
+    #38bdf8
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.9;
+  animation: geminiAuraSpin 9s linear infinite reverse;
+}
+
+.hero-logo-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  border-radius: 26px;
+  background: rgba(15, 20, 38, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+.hero-logo-img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
+}
+
+@keyframes geminiAuraSpin {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.06); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+/* Interactive Live App Preview (Desktop UI responsive across devices) */
 .live-preview-shell {
-  max-width: 940px;
+  max-width: 960px;
   margin: 0 auto;
   text-align: left;
 }
@@ -803,11 +879,12 @@ footer {
   border-color: transparent;
 }
 
-.lp-capture-wrap img {
+.fdm-scroll-wrap {
   width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   border-radius: 16px;
-  border: 1px solid var(--card-border);
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 26px 75px rgba(0, 0, 0, 0.42);
 }
 
 .fdm-window {
@@ -819,13 +896,13 @@ footer {
   --fdm-muted: #a1a1aa;
   --fdm-hover: rgba(255, 255, 255, 0.08);
   position: relative;
+  min-width: 740px;
   border-radius: 16px;
   border: 1px solid var(--fdm-border);
   background: var(--fdm-bg);
   color: var(--fdm-text);
   overflow: hidden;
-  box-shadow: 0 26px 75px rgba(0, 0, 0, 0.42);
-  transition: max-width 0.28s ease, background 0.2s ease, color 0.2s ease;
+  transition: background 0.2s ease, color 0.2s ease;
   margin: 0 auto;
 }
 
@@ -997,40 +1074,36 @@ footer {
   100% { transform: rotate(360deg); }
 }
 
-/* Smooth Play <-> Pause morph bars (pure CSS clip-path + cubic easing) */
-.lp-morph-icon {
-  position: relative;
-  width: 16px;
-  height: 16px;
-  display: inline-block;
+.lp-morph-svg {
+  width: 18px;
+  height: 18px;
+  display: block;
 }
 
-.lp-morph-icon .lp-bar {
-  position: absolute;
-  inset: 0;
-  background: currentColor;
-  will-change: clip-path, transform, filter;
-  transition:
-    clip-path 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* State 0: Play triangle split seamlessly into left + right halves */
-.lp-morph-icon .lp-bar-l {
-  clip-path: polygon(16% 8%, 55% 30%, 55% 70%, 16% 92%);
-}
-
-.lp-morph-icon .lp-bar-r {
-  clip-path: polygon(53% 29%, 92% 50%, 92% 50%, 53% 71%);
-}
-
-/* State 1: Pause (two clean vertical rounded bars) */
-.lp-morph-icon.is-playing .lp-bar-l {
-  clip-path: polygon(16% 12%, 42% 12%, 42% 88%, 16% 88%);
-}
-
-.lp-morph-icon.is-playing .lp-bar-r {
-  clip-path: polygon(58% 12%, 84% 12%, 84% 88%, 58% 88%);
+/* On mobile / touch screens (no hover), keep the desktop layout intact and loop icon animations automatically */
+@media (hover: none), (max-width: 760px) {
+  .anim-gear:not(:disabled) .lp-gear-svg {
+    animation: lpEaseSpinPause 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+  .anim-sched:not(:disabled) .lp-sched-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: lpEaseSpinPause 2.1s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+  .anim-play:not(:disabled) .fdm-squircle::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: 11px;
+    border: 1.5px solid #22c55e;
+    animation: lpPlayRipple 1.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+  .anim-torrent:not(:disabled) svg {
+    animation: lpMagnet 1.2s ease-in-out infinite;
+  }
+  .anim-trash:not(:disabled) svg {
+    animation: lpWiggle 1.8s ease-in-out infinite;
+  }
 }
 
 @keyframes lpPlayRipple {
@@ -1164,18 +1237,24 @@ footer {
 }
 
 .fdm-row.selected {
-  background: rgba(0, 113, 227, 0.22);
+  background: rgba(0, 113, 227, 0.28);
+  box-shadow: inset 0 0 0 1px rgba(59, 130, 246, 0.45);
+  border-radius: 6px;
 }
 
 .fdm-source-chip {
-  display: inline-block;
-  text-align: center;
-  padding: 2px 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  height: 20px;
+  padding: 0 9px;
   border-radius: 999px;
-  font-size: 0.68rem;
+  font-size: 0.69rem;
   font-weight: 700;
   background: #1d74f5;
   color: #fff;
+  line-height: 1;
 }
 
 .fdm-source-chip.torrent {
@@ -1200,11 +1279,12 @@ footer {
 
 .fdm-prog-fill {
   height: 100%;
+  width: 100%;
   border-radius: 999px;
   background: linear-gradient(90deg, #0071e3, #06b6d4, #38bdf8);
   background-size: 200% 100%;
-  will-change: width;
-  transition: width 0.14s linear;
+  transform-origin: left center;
+  will-change: transform;
   animation: lpBarShimmer 1.6s linear infinite;
 }
 
@@ -1269,84 +1349,4 @@ footer {
   font-size: 0.82rem;
 }
 
-/* Android / Mobile View inside Preview (either forced by toggle or real mobile viewport) */
-.fdm-window[data-view="mobile"] .fdm-menubar,
-.fdm-window[data-view="mobile"] .fdm-win-btns,
-.fdm-window[data-view="mobile"] .fdm-table-head {
-  display: none;
-}
-
-.fdm-window[data-view="mobile"] .fdm-body {
-  grid-template-columns: 1fr;
-}
-
-.fdm-window[data-view="mobile"] .fdm-sidebar {
-  flex-direction: row;
-  overflow-x: auto;
-  border-right: none;
-  border-bottom: 1px solid var(--fdm-border);
-  padding: 8px;
-  gap: 6px;
-}
-
-.fdm-window[data-view="mobile"] .fdm-cat-btn {
-  width: auto;
-  flex-shrink: 0;
-  border: 1px solid var(--fdm-border);
-  border-radius: 999px;
-  padding: 5px 11px;
-}
-
-.fdm-window[data-view="mobile"] .fdm-row {
-  grid-template-columns: 56px 1fr auto;
-  grid-template-areas:
-    "src name rate"
-    "size status rate";
-  padding: 10px 12px;
-  gap: 4px 10px;
-}
-
-.fdm-window[data-view="mobile"] .fdm-row > :nth-child(1) { grid-area: src; }
-.fdm-window[data-view="mobile"] .fdm-row > :nth-child(2) { grid-area: name; }
-.fdm-window[data-view="mobile"] .fdm-row > :nth-child(3) { grid-area: size; color: var(--fdm-muted); font-size: 0.72rem; }
-.fdm-window[data-view="mobile"] .fdm-row > :nth-child(4) { grid-area: status; font-size: 0.72rem; }
-.fdm-window[data-view="mobile"] .fdm-row > :nth-child(5) { grid-area: rate; text-align: right; font-weight: 600; color: #38bdf8; }
-
-@media (max-width: 760px) {
-  .fdm-menubar,
-  .fdm-win-btns,
-  .fdm-table-head {
-    display: none;
-  }
-  .fdm-body {
-    grid-template-columns: 1fr;
-  }
-  .fdm-sidebar {
-    flex-direction: row;
-    overflow-x: auto;
-    border-right: none;
-    border-bottom: 1px solid var(--fdm-border);
-    padding: 8px;
-    gap: 6px;
-  }
-  .fdm-cat-btn {
-    width: auto;
-    flex-shrink: 0;
-    border: 1px solid var(--fdm-border);
-    border-radius: 999px;
-    padding: 5px 11px;
-  }
-  .fdm-row {
-    grid-template-columns: 56px 1fr auto;
-    grid-template-areas:
-      "src name rate"
-      "size status rate";
-    padding: 10px 12px;
-    gap: 4px 10px;
-  }
-  .fdm-row > :nth-child(1) { grid-area: src; }
-  .fdm-row > :nth-child(2) { grid-area: name; }
-  .fdm-row > :nth-child(3) { grid-area: size; color: var(--fdm-muted); font-size: 0.72rem; }
-  .fdm-row > :nth-child(4) { grid-area: status; font-size: 0.72rem; }
-  .fdm-row > :nth-child(5) { grid-area: rate; text-align: right; font-weight: 600; color: #38bdf8; }
-}
+/* Mobile/Android visitors keep the desktop app preview layout inside .fdm-scroll-wrap */

@@ -54,9 +54,8 @@
     });
   }
 
-  // ---- Interactive Live App Preview (Desktop & Android/Mobile) ----
+  // ---- Interactive Live App Preview (Desktop UI + High-Speed 60fps Progress + SVG Morph) ----
   const lpWindow = document.getElementById("lpWindow");
-  const lpCaptureView = document.getElementById("lpCaptureView");
   const lpThemeBtn = document.getElementById("lpThemeBtn");
   const lpCatsEl = document.getElementById("lpCategories");
   const lpRowsEl = document.getElementById("lpRows");
@@ -84,27 +83,37 @@
     ];
 
     let lpItems = [
-      { id: 1, source: "Web", name: "ubuntu-26.04-desktop-amd64.iso", size: "6.00 GB", pct: 24.5, state: "downloading", baseRate: 58.4, rate: "58.4 MB/s", cat: "programs" },
+      { id: 1, source: "Web", name: "ubuntu-26.04-desktop-amd64.iso", size: "6.00 GB", pct: 24.5, state: "downloading", baseRate: 264.8, rate: "264.8 MB/s", cat: "programs" },
       { id: 2, source: "Web", name: "big-buck-bunny-1080p.mp4", size: "180.0 MB", pct: 100, state: "complete", baseRate: 0, rate: "", cat: "video" },
       { id: 3, source: "Web", name: "project-report-2026.pdf", size: "4.00 MB", pct: 100, state: "complete", baseRate: 0, rate: "", cat: "documents" },
       { id: 4, source: "Web", name: "holiday-photos.zip", size: "64.0 MB", pct: 100, state: "complete", baseRate: 0, rate: "", cat: "compressed" },
       { id: 5, source: "Web", name: "podcast-episode-42.mp3", size: "38.0 MB", pct: 100, state: "complete", baseRate: 0, rate: "", cat: "music" },
-      { id: 6, source: "Torrent", name: "archlinux-2026-x86_64.iso", size: "1.12 GB", pct: 62.0, state: "paused", baseRate: 46.8, rate: "Paused", cat: "torrents" }
+      { id: 6, source: "Torrent", name: "archlinux-2026-x86_64.iso", size: "1.12 GB", pct: 62.0, state: "paused", baseRate: 218.4, rate: "Paused", cat: "torrents" }
     ];
     let lpCat = "all";
     let lpSelected = 1;
     let lpNextId = 7;
-    const lpMorphResume = document.getElementById("lpMorphResume");
-    const lpMorphQueue = document.getElementById("lpMorphQueue");
+    const lpMorphResumeL = document.getElementById("lpMorphResumeL");
+    const lpMorphResumeR = document.getElementById("lpMorphResumeR");
+    const lpMorphQueueL = document.getElementById("lpMorphQueueL");
+    const lpMorphQueueR = document.getElementById("lpMorphQueueR");
     const lpRowDom = new Map();
 
-    // Default to Android/Mobile view automatically on phone screens
-    if (window.innerWidth <= 760) {
-      lpWindow.setAttribute("data-view", "mobile");
-      document.querySelectorAll("[data-lp-view]").forEach((b) => {
-        b.classList.toggle("active", b.getAttribute("data-lp-view") === "mobile");
-      });
-    }
+    // Smooth JS-driven Play <-> Pause polygon morph (guaranteed across every browser)
+    const morphStates = {
+      resume: { target: 0, value: 0, pathL: lpMorphResumeL, pathR: lpMorphResumeR },
+      queue: { target: 0, value: 0, pathL: lpMorphQueueL, pathR: lpMorphQueueR }
+    };
+    const PLAY_L = [[5.5, 4], [13.2, 8.4], [13.2, 15.6], [5.5, 20]];
+    const PLAY_R = [[12.8, 8.2], [20, 12], [20, 12], [12.8, 15.8]];
+    const PAUSE_L = [[5.5, 4.5], [10.2, 4.5], [10.2, 19.5], [5.5, 19.5]];
+    const PAUSE_R = [[13.8, 4.5], [18.5, 4.5], [18.5, 19.5], [13.8, 19.5]];
+    const lerpPoly = (a, b, k) =>
+      `M${a.map((p, idx) => `${(p[0] + (b[idx][0] - p[0]) * k).toFixed(2)} ${(p[1] + (b[idx][1] - p[1]) * k).toFixed(2)}`).join(" L")} Z`;
+    const quintic = (u) => {
+      const t = Math.max(0, Math.min(1, u));
+      return t * t * t * (t * (6 * t - 15) + 10);
+    };
 
     const filterItems = (cat) => lpItems.filter((it) => {
       if (cat === "all") return true;
@@ -118,8 +127,8 @@
       const selPlaying = Boolean(sel && sel.state === "downloading");
       const anyPlaying = lpItems.some((x) => x.state === "downloading");
       if (lpBtnResume) lpBtnResume.disabled = !sel || sel.state === "complete";
-      if (lpMorphResume) lpMorphResume.classList.toggle("is-playing", selPlaying);
-      if (lpMorphQueue) lpMorphQueue.classList.toggle("is-playing", anyPlaying);
+      morphStates.resume.target = selPlaying ? 1 : 0;
+      morphStates.queue.target = anyPlaying ? 1 : 0;
       if (lpBtnStop) lpBtnStop.disabled = !selPlaying;
       if (lpBtnDelete) lpBtnDelete.disabled = !sel;
     }
@@ -129,7 +138,7 @@
       const active = lpItems.filter((x) => x.state === "downloading");
       if (lpStatusLeft) lpStatusLeft.textContent = `${shown.length} downloads`;
       if (lpStatusRight) {
-        const totalRate = active.reduce((sum, it) => sum + (parseFloat(it.rate) || it.baseRate || 52.0), 0);
+        const totalRate = active.reduce((sum, it) => sum + (parseFloat(it.rate) || it.baseRate || 256.0), 0);
         lpStatusRight.textContent = active.length
           ? `${active.length} downloading, ${totalRate.toFixed(1)} MB/sec (16x)`
           : "Queue idle";
@@ -188,7 +197,7 @@
             track.className = "fdm-prog-track";
             fillEl = document.createElement("div");
             fillEl.className = "fdm-prog-fill";
-            fillEl.style.width = `${Math.min(100, it.pct).toFixed(1)}%`;
+            fillEl.style.transform = `scaleX(${Math.min(1, it.pct / 100).toFixed(4)})`;
             track.appendChild(fillEl);
             nameWrap.appendChild(track);
           }
@@ -265,21 +274,6 @@
       });
     }
 
-    document.querySelectorAll("[data-lp-view]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const mode = btn.getAttribute("data-lp-view");
-        document.querySelectorAll("[data-lp-view]").forEach((b) => b.classList.toggle("active", b === btn));
-        if (mode === "capture") {
-          lpWindow.hidden = true;
-          if (lpCaptureView) lpCaptureView.hidden = false;
-        } else {
-          if (lpCaptureView) lpCaptureView.hidden = true;
-          lpWindow.hidden = false;
-          lpWindow.setAttribute("data-view", mode);
-        }
-      });
-    });
-
     const togglePreviewTheme = () => {
       const isDark = lpWindow.classList.toggle("fdm-dark");
       lpWindow.classList.toggle("fdm-light", !isDark);
@@ -295,7 +289,7 @@
           if (!lpAddBar.hidden && lpUrlInput) lpUrlInput.focus();
         } else if (act === "add-torrent") {
           const id = lpNextId++;
-          lpItems.unshift({ id, source: "Torrent", name: `fedora-workstation-${id}.torrent`, size: "2.10 GB", pct: 8.0, state: "downloading", baseRate: 52.4, rate: "52.4 MB/s", cat: "torrents" });
+          lpItems.unshift({ id, source: "Torrent", name: `fedora-workstation-${id}.torrent`, size: "2.10 GB", pct: 4.0, state: "downloading", baseRate: 238.6, rate: "238.6 MB/s", cat: "torrents" });
           lpSelected = id;
           renderLivePreview();
         } else if (act === "resume") {
@@ -306,7 +300,7 @@
               it.rate = "Paused";
             } else {
               it.state = "downloading";
-              it.baseRate = it.baseRate || 64.8;
+              it.baseRate = it.baseRate || 268.4;
               it.rate = `${it.baseRate.toFixed(1)} MB/s`;
             }
           }
@@ -329,7 +323,7 @@
             lpItems.forEach((x) => {
               if (x.state === "paused") {
                 x.state = "downloading";
-                x.baseRate = x.baseRate || 56.2;
+                x.baseRate = x.baseRate || 246.2;
                 x.rate = `${x.baseRate.toFixed(1)} MB/s`;
               }
             });
@@ -353,7 +347,7 @@
         const raw = lpUrlInput.value.trim();
         const fname = raw.split("/").pop()?.split("?")[0] || `download-${lpNextId}.mp4`;
         const id = lpNextId++;
-        lpItems.unshift({ id, source: "Web", name: fname, size: "142.0 MB", pct: 4.0, state: "downloading", baseRate: 72.6, rate: "72.6 MB/s", cat: "video" });
+        lpItems.unshift({ id, source: "Web", name: fname, size: "1.42 GB", pct: 2.0, state: "downloading", baseRate: 288.4, rate: "288.4 MB/s", cat: "video" });
         lpSelected = id;
         lpAddBar.hidden = true;
         renderLivePreview();
@@ -375,19 +369,35 @@
     let lastRaf = performance.now();
     let lastRateTick = lastRaf;
     function tickLiveProgress(now) {
-      const dt = Math.min(0.1, Math.max(0, (now - lastRaf) / 1000));
+      const dt = Math.min(0.05, Math.max(0, (now - lastRaf) / 1000));
       lastRaf = now;
       let completedNow = false;
-      const updateRates = now - lastRateTick >= 350;
+      const updateRates = now - lastRateTick >= 300;
       if (updateRates) lastRateTick = now;
+
+      // Update silky GPU Play <-> Pause SVG morph
+      for (const m of Object.values(morphStates)) {
+        if (Math.abs(m.value - m.target) > 0.002 && m.pathL && m.pathR) {
+          const dir = m.target > m.value ? 1 : -1;
+          m.value = Math.max(0, Math.min(1, m.value + dir * (dt / 0.34)));
+          const k = quintic(m.value);
+          m.pathL.setAttribute("d", lerpPoly(PLAY_L, PAUSE_L, k));
+          m.pathR.setAttribute("d", lerpPoly(PLAY_R, PAUSE_R, k));
+        } else if (m.pathL && m.pathR && m.value !== m.target) {
+          m.value = m.target;
+          const k = quintic(m.value);
+          m.pathL.setAttribute("d", lerpPoly(PLAY_L, PAUSE_L, k));
+          m.pathR.setAttribute("d", lerpPoly(PLAY_R, PAUSE_R, k));
+        }
+      }
 
       if (!lpWindow.hidden) {
         for (const it of lpItems) {
           if (it.state !== "downloading") continue;
-          it.pct = Math.min(100, it.pct + dt * 3.8);
+          it.pct = Math.min(100, it.pct + dt * 6.5);
           if (updateRates) {
-            const jitter = Math.sin(now * 0.004 + it.id) * 3.4;
-            const spd = Math.max(38.0, (it.baseRate || 58.4) + jitter);
+            const jitter = Math.sin(now * 0.005 + it.id) * 14.5;
+            const spd = Math.max(205.0, Math.min(298.0, (it.baseRate || 264.8) + jitter));
             it.rate = `${spd.toFixed(1)} MB/s`;
           }
           if (it.pct >= 100) {
@@ -397,7 +407,7 @@
           } else {
             const dom = lpRowDom.get(it.id);
             if (dom) {
-              if (dom.fillEl) dom.fillEl.style.width = `${it.pct.toFixed(2)}%`;
+              if (dom.fillEl) dom.fillEl.style.transform = `scaleX(${(it.pct / 100).toFixed(4)})`;
               dom.status.textContent = `${it.pct.toFixed(1)}%`;
               if (updateRates) dom.rate.textContent = it.rate;
             }
