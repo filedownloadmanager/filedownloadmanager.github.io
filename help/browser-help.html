@@ -40,7 +40,7 @@
           <span id="siteThemeIcon">🌙</span>
           <span id="siteThemeLabel">Dark</span>
         </button>
-        <a href="https://github.com/filedownloadmanager/file-download-manager/releases" class="btn btn-cta">Download</a>
+        <a href="https://github.com/filedownloadmanager/file-download-manager/releases/latest/download/FileDownloadManager-0.1.0-beta-setup.exe" class="btn btn-cta" download>Download</a>
       </div>
     </div>
   </header>
@@ -50,9 +50,24 @@
     <p>Connect Chrome, Edge, Brave, or Firefox for instant one-click video and audio capture.</p>
   </section>
   <main class="container sub-main" style="max-width:860px;">
-<div class="card" style="margin-bottom:20px;">
-      <h3>Installing the Extension</h3>
-      <p>Open <code>chrome://extensions</code>, enable <strong>Developer mode</strong>, click <strong>Load unpacked</strong>, and select the <code>extension</code> folder inside your File Download Manager directory.</p>
+    <div class="card" style="margin-bottom:20px;">
+      <h3>1. Download the Browser Extension</h3>
+      <p style="margin-bottom:14px;">If you installed <strong>File Download Manager Setup</strong>, the extension folder is already included on your PC (with an automatic <em>Install Extension</em> helper). You can also download the standalone extension package directly here:</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <a href="https://github.com/filedownloadmanager/file-download-manager/releases/latest/download/FileDownloadManager-0.1.0-beta-browser-extension-chromium.zip" class="btn btn-primary" download>Download Extension (Chrome / Edge / Brave / Opera)</a>
+        <a href="https://github.com/filedownloadmanager/file-download-manager/releases/latest/download/FileDownloadManager-0.1.0-beta-browser-extension-firefox.xpi" class="btn btn-glass" download>Download for Firefox (.xpi)</a>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:20px;">
+      <h3>2. Install in Chrome, Edge, Brave, or Opera</h3>
+      <p>1. Extract the downloaded ZIP archive into a permanent folder (e.g. inside Documents or Program Files).<br />
+      2. Open <code>chrome://extensions</code> (or <code>edge://extensions</code> / <code>brave://extensions</code>).<br />
+      3. Turn ON <strong>Developer mode</strong> (top-right toggle).<br />
+      4. Click <strong>Load unpacked</strong> (or drag the extracted folder directly onto the extensions page) and select the folder containing <code>manifest.json</code>.</p>
+    </div>
+    <div class="card" style="margin-bottom:20px;">
+      <h3>3. Install in Firefox</h3>
+      <p>Open <code>about:debugging#/runtime/this-firefox</code>, click <strong>Load Temporary Add-on...</strong>, and select the downloaded <code>FileDownloadManager-0.1.0-beta-browser-extension-firefox.xpi</code> file (or install File Download Manager Windows Setup first to register native messaging automatically).</p>
     </div>
     <div class="card" style="margin-bottom:20px;">
       <h3>Video &amp; Audio Capture</h3>
