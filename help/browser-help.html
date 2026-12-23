@@ -51,8 +51,8 @@
   </section>
   <main class="container sub-main" style="max-width:860px;">
     <div class="card" style="margin-bottom:20px;">
-      <h3>1. Download the Browser Extension</h3>
-      <p style="margin-bottom:14px;">If you installed <strong>File Download Manager Windows Setup</strong>, the extension folder is already on your computer inside <code>extension\chromium</code>. Otherwise, download the standalone package directly below and extract the ZIP file:</p>
+      <h3>1. Download &amp; Extract the Browser Extension</h3>
+      <p style="margin-bottom:14px;">If you installed <strong>File Download Manager Windows Setup</strong>, the extension folder is already on your computer inside <code>extension\chromium</code>. Otherwise, download the archive below and extract it anywhere (e.g. <em>Extract Here</em>) — it unpacks cleanly into a single folder named <code>File Download Manager Extension 0.1.0</code>:</p>
       <div style="display:flex;flex-wrap:wrap;gap:10px;">
         <a href="https://github.com/filedownloadmanager/file-download-manager/releases/latest/download/FileDownloadManager-0.1.0-beta-browser-extension-chromium.zip" class="btn btn-primary" download>Download Extension (Chrome / Edge / Brave / Opera)</a>
         <a href="https://github.com/filedownloadmanager/file-download-manager/releases/latest/download/FileDownloadManager-0.1.0-beta-browser-extension-firefox.xpi" class="btn btn-glass" download>Download for Firefox (.xpi)</a>
@@ -64,23 +64,31 @@
       <p style="margin-bottom:14px;">
         Open a new tab and go to <code>chrome://extensions</code> (or <code>edge://extensions</code> in Microsoft Edge / <code>brave://extensions</code> in Brave), then switch ON <strong>Developer mode</strong> in the top-right corner.
       </p>
-      <img src="images/ext-step1-devmode.png" alt="Step 1: Turn ON Developer mode in chrome://extensions" style="width:100%;max-width:760px;border-radius:12px;border:1px solid var(--card-border);display:block;" />
+      <img src="images/ext-step1-devmode.png" alt="Step 2: Turn ON Developer mode in chrome://extensions" style="width:100%;max-width:760px;border-radius:12px;border:1px solid var(--card-border);display:block;" />
     </div>
 
     <div class="card" style="margin-bottom:20px;">
-      <h3>3. Click &ldquo;Load unpacked&rdquo; &amp; Select the Folder</h3>
+      <h3>3. Click &ldquo;Load unpacked&rdquo;</h3>
       <p style="margin-bottom:14px;">
-        Click the <strong>Load unpacked</strong> button in the top-left (or drag the extracted extension folder containing <code>manifest.json</code> directly onto the page).
+        Click the <strong>Load unpacked</strong> button in the top-left corner of the Extensions page.
       </p>
-      <img src="images/ext-step2-loadunpacked.png" alt="Step 2: Click Load unpacked and choose the extracted extension folder" style="width:100%;max-width:760px;border-radius:12px;border:1px solid var(--card-border);display:block;" />
+      <img src="images/ext-step2-loadunpacked.png" alt="Step 3: Click Load unpacked in chrome://extensions" style="width:100%;max-width:760px;border-radius:12px;border:1px solid var(--card-border);display:block;" />
     </div>
 
     <div class="card" style="margin-bottom:20px;">
-      <h3>4. Check the Green Connected Dot</h3>
+      <h3>4. Select the Extracted Folder</h3>
+      <p style="margin-bottom:14px;">
+        In the folder picker window, select the extracted <code>File Download Manager Extension 0.1.0</code> folder and click <strong>Select Folder</strong> (or drag the folder directly onto the Extensions page).
+      </p>
+      <img src="images/ext-step3-selectfolder.png" alt="Step 4: Select the File Download Manager Extension 0.1.0 folder and click Select Folder" style="width:100%;max-width:760px;border-radius:12px;border:1px solid var(--card-border);display:block;" />
+    </div>
+
+    <div class="card" style="margin-bottom:20px;">
+      <h3>5. Check the Green Connected Dot</h3>
       <p style="margin-bottom:14px;">
         Pin <strong>File Download Manager</strong> to your browser toolbar. A <strong>green dot</strong> means it is connected to the desktop app and ready to capture downloads, 4K videos, and playing audio tracks.
       </p>
-      <img src="images/ext-step3-connected.png" alt="Step 3: Green dot confirms File Download Manager is connected" style="width:100%;max-width:760px;border-radius:12px;border:1px solid var(--card-border);display:block;" />
+      <img src="images/ext-step3-connected.png" alt="Step 5: Green dot confirms File Download Manager is connected" style="width:100%;max-width:760px;border-radius:12px;border:1px solid var(--card-border);display:block;" />
     </div>
 
     <div class="card" style="margin-bottom:20px;">
