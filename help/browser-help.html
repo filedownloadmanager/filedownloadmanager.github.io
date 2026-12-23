@@ -30,7 +30,7 @@
       <nav class="nav-links" aria-label="Help Navigation">
         <a href="../">Home</a>
         <a href="./">All Tutorials</a>
-        <a href="video.html">Video & Trimming</a>
+        <a href="video.html">Video &amp; Trimming</a>
         <a href="browser-help.html" style="color:#fff;font-weight:700">Extension</a>
         <a href="queues-and-scheduler.html">Queues (Q)</a>
         <a href="options.html">Settings</a>
@@ -46,36 +46,51 @@
   </header>
   <section class="sub-hero container">
     <span class="hero-pill">File Download Manager Documentation</span>
-    <h1>Browser Extension &amp; <span class="serif-accent">Media Capture</span></h1>
-    <p>Connect Chrome, Edge, Brave, or Firefox for instant one-click video and audio capture.</p>
+    <h1>Browser Extension &amp; <span class="serif-accent">Visual Install Guide</span></h1>
+    <p>Install the File Download Manager extension in Chrome, Edge, Brave, Opera, or Firefox in under 30 seconds.</p>
   </section>
   <main class="container sub-main" style="max-width:860px;">
     <div class="card" style="margin-bottom:20px;">
       <h3>1. Download the Browser Extension</h3>
-      <p style="margin-bottom:14px;">If you installed <strong>File Download Manager Setup</strong>, the extension folder is already included on your PC (with an automatic <em>Install Extension</em> helper). You can also download the standalone extension package directly here:</p>
+      <p style="margin-bottom:14px;">If you installed <strong>File Download Manager Windows Setup</strong>, the extension folder is already on your computer inside <code>extension\chromium</code>. Otherwise, download the standalone package directly below and extract the ZIP file:</p>
       <div style="display:flex;flex-wrap:wrap;gap:10px;">
         <a href="https://github.com/filedownloadmanager/file-download-manager/releases/latest/download/FileDownloadManager-0.1.0-beta-browser-extension-chromium.zip" class="btn btn-primary" download>Download Extension (Chrome / Edge / Brave / Opera)</a>
         <a href="https://github.com/filedownloadmanager/file-download-manager/releases/latest/download/FileDownloadManager-0.1.0-beta-browser-extension-firefox.xpi" class="btn btn-glass" download>Download for Firefox (.xpi)</a>
       </div>
     </div>
+
     <div class="card" style="margin-bottom:20px;">
-      <h3>2. Install in Chrome, Edge, Brave, or Opera</h3>
-      <p>1. Extract the downloaded ZIP archive into a permanent folder (e.g. inside Documents or Program Files).<br />
-      2. Open <code>chrome://extensions</code> (or <code>edge://extensions</code> / <code>brave://extensions</code>).<br />
-      3. Turn ON <strong>Developer mode</strong> (top-right toggle).<br />
-      4. Click <strong>Load unpacked</strong> (or drag the extracted folder directly onto the extensions page) and select the folder containing <code>manifest.json</code>.</p>
+      <h3>2. Turn ON Developer Mode in Your Browser</h3>
+      <p style="margin-bottom:14px;">
+        Open a new tab and go to <code>chrome://extensions</code> (or <code>edge://extensions</code> in Microsoft Edge / <code>brave://extensions</code> in Brave), then switch ON <strong>Developer mode</strong> in the top-right corner.
+      </p>
+      <img src="images/ext-step1-devmode.svg" alt="Step 1: Turn ON Developer mode in chrome://extensions" style="width:100%;max-width:760px;border-radius:12px;border:1px solid var(--card-border);display:block;" />
     </div>
+
     <div class="card" style="margin-bottom:20px;">
-      <h3>3. Install in Firefox</h3>
-      <p>Open <code>about:debugging#/runtime/this-firefox</code>, click <strong>Load Temporary Add-on...</strong>, and select the downloaded <code>FileDownloadManager-0.1.0-beta-browser-extension-firefox.xpi</code> file (or install File Download Manager Windows Setup first to register native messaging automatically).</p>
+      <h3>3. Click &ldquo;Load unpacked&rdquo; &amp; Select the Folder</h3>
+      <p style="margin-bottom:14px;">
+        Click the <strong>Load unpacked</strong> button in the top-left (or drag the extracted extension folder containing <code>manifest.json</code> directly onto the page).
+      </p>
+      <img src="images/ext-step2-loadunpacked.svg" alt="Step 2: Click Load unpacked and choose the extracted extension folder" style="width:100%;max-width:760px;border-radius:12px;border:1px solid var(--card-border);display:block;" />
     </div>
+
     <div class="card" style="margin-bottom:20px;">
-      <h3>Video &amp; Audio Capture</h3>
-      <p>Hover over any video on YouTube, Facebook Feed/Reels, or Instagram to click <strong>Download this video</strong>. When playing music or sound effects on sites like Pixabay or Epidemic Sound, use the floating <strong>Download Audio</strong> bar at the bottom-right.</p>
+      <h3>4. Check the Green Connected Dot</h3>
+      <p style="margin-bottom:14px;">
+        Pin <strong>File Download Manager</strong> to your browser toolbar. A <strong>green dot</strong> means it is connected to the desktop app and ready to capture downloads, 4K videos, and playing audio tracks.
+      </p>
+      <img src="images/ext-step3-connected.svg" alt="Step 3: Green dot confirms File Download Manager is connected" style="width:100%;max-width:760px;border-radius:12px;border:1px solid var(--card-border);display:block;" />
     </div>
+
+    <div class="card" style="margin-bottom:20px;">
+      <h3>Firefox Installation</h3>
+      <p>Open <code>about:debugging#/runtime/this-firefox</code>, click <strong>Load Temporary Add-on...</strong>, and pick the downloaded <code>FileDownloadManager-0.1.0-beta-browser-extension-firefox.xpi</code> file (make sure you installed File Download Manager Windows Setup first so native messaging is registered).</p>
+    </div>
+
     <div class="card">
       <h3>Troubleshooting Connection</h3>
-      <p>Make sure File Download Manager is running and browser integration is enabled in <strong>Options → Browser &amp; Types</strong>.</p>
+      <p>Make sure File Download Manager is installed (not portable mode) and browser integration is enabled in <strong>Options → Browser &amp; Types</strong>. You can also run <strong>Options → General → Test browser integration</strong> to verify the native host.</p>
     </div>
   </main>
   <footer class="container" style="padding:28px 0 44px;text-align:center;color:var(--muted);font-size:0.86rem;border-top:1px solid var(--card-border);">
