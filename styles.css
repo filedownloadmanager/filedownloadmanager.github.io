@@ -418,6 +418,62 @@ a {
   border-color: rgba(255, 255, 255, 0.75);
 }
 
+.btn-hero-android {
+  background: linear-gradient(
+    180deg,
+    rgba(61, 220, 132, 0.56) 0%,
+    rgba(22, 163, 74, 0.44) 55%,
+    rgba(34, 197, 94, 0.5) 100%
+  );
+  border-color: rgba(134, 239, 172, 0.76);
+  text-shadow: 0 1px 2px rgba(5, 46, 22, 0.45);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.72),
+    inset 0 -1.5px 2px rgba(20, 83, 45, 0.3),
+    0 10px 26px rgba(22, 163, 74, 0.32);
+}
+
+.btn-hero-android:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(61, 220, 132, 0.7) 0%,
+    rgba(22, 163, 74, 0.56) 55%,
+    rgba(34, 197, 94, 0.62) 100%
+  );
+  border-color: rgba(187, 247, 208, 0.9);
+}
+
+.btn-hero-premiere {
+  background: linear-gradient(
+    180deg,
+    rgba(153, 153, 255, 0.54) 0%,
+    rgba(79, 70, 229, 0.46) 55%,
+    rgba(49, 46, 129, 0.56) 100%
+  );
+  border-color: rgba(199, 210, 254, 0.74);
+  text-shadow: 0 1px 2px rgba(15, 10, 60, 0.5);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.7),
+    inset 0 -1.5px 2px rgba(30, 27, 75, 0.35),
+    0 10px 26px rgba(79, 70, 229, 0.34);
+}
+
+.btn-hero-premiere:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(165, 180, 252, 0.68) 0%,
+    rgba(99, 102, 241, 0.58) 55%,
+    rgba(67, 56, 202, 0.66) 100%
+  );
+  border-color: rgba(224, 231, 255, 0.9);
+}
+
+.btn-android {
+  background: linear-gradient(135deg, #16a34a, #22c55e);
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(22, 163, 74, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
 /* Hero Typography & Supaste Editorial Serif */
 .hero {
   padding: 58px 0 44px;
@@ -1208,6 +1264,18 @@ html[data-theme="light"] .live-preview-bar .lp-toggle {
   -webkit-overflow-scrolling: touch;
   border-radius: 16px;
   box-shadow: 0 26px 75px rgba(0, 0, 0, 0.42);
+}
+
+.fdm-scroll-wrap.lp-scaled {
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.fdm-window.lp-scaled {
+  width: 760px;
+  min-width: 760px;
+  margin: 0;
+  transform-origin: top left;
 }
 
 .fdm-window {

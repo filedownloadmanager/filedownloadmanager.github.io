@@ -732,4 +732,33 @@
       revForm.reset();
     });
   }
+
+  // Fit Desktop Live Preview cleanly on mobile viewports without clipping or horizontal page scrollbars
+  const lpScrollWrap = document.querySelector(".fdm-scroll-wrap");
+  const lpWinEl = document.getElementById("lpWindow");
+  function syncLivePreviewScale() {
+    if (!lpScrollWrap || !lpWinEl) return;
+    const avail = lpScrollWrap.clientWidth;
+    const baseW = 760;
+    if (avail > 0 && avail < baseW) {
+      const scale = avail / baseW;
+      lpScrollWrap.classList.add("lp-scaled");
+      lpWinEl.classList.add("lp-scaled");
+      lpWinEl.style.transform = `scale(${scale.toFixed(4)})`;
+      lpScrollWrap.style.height = `${Math.ceil(lpWinEl.offsetHeight * scale)}px`;
+    } else {
+      lpScrollWrap.classList.remove("lp-scaled");
+      lpWinEl.classList.remove("lp-scaled");
+      lpWinEl.style.transform = "";
+      lpScrollWrap.style.height = "";
+    }
+  }
+  if (lpScrollWrap && lpWinEl) {
+    syncLivePreviewScale();
+    window.addEventListener("resize", syncLivePreviewScale);
+    if (typeof ResizeObserver !== "undefined") {
+      new ResizeObserver(syncLivePreviewScale).observe(lpScrollWrap);
+      new ResizeObserver(syncLivePreviewScale).observe(lpWinEl);
+    }
+  }
 })();
