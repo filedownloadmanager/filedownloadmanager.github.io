@@ -683,19 +683,21 @@
   }
 
   let cachedReviewsPayload = null;
-  renderReviews(null);
+  if (reviewsTrack) {
+    renderReviews(null);
 
-  fetch(`reviews.json?t=${Math.floor(Date.now() / 60000)}`)
-    .then((res) => (res.ok ? res.json() : null))
-    .then((data) => {
-      if (data) {
-        cachedReviewsPayload = data;
-        renderReviews(data);
-      }
-    })
-    .catch(() => {
-      // Keep preview fallback silently offline / file://
-    });
+    fetch(`reviews.json?t=${Math.floor(Date.now() / 60000)}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data) {
+          cachedReviewsPayload = data;
+          renderReviews(data);
+        }
+      })
+      .catch(() => {
+        // Keep preview fallback silently offline / file://
+      });
+  }
 
   // Review Form -> local instant preview + opens pre-filled GitHub Discussion
   const revForm = document.getElementById("reviewForm");
