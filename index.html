@@ -18,15 +18,10 @@
       } catch {}
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=9" />
+  <link rel="stylesheet" href="styles.css?v=10" />
 </head>
 <body>
   <div class="sky-backdrop" aria-hidden="true"></div>
-
-  <a href="https://ko-fi.com/filedownloadmanager" target="_blank" rel="noopener" class="kofi-fixed-btn" aria-label="Support me on Ko-fi">
-    <span class="kofi-cup" aria-hidden="true">☕</span>
-    <span>Support me on Ko-fi</span>
-  </a>
 
   <header class="nav-wrap">
     <div class="nav-capsule">
@@ -43,6 +38,10 @@
         <a href="help/">Help</a>
       </nav>
       <div class="nav-actions">
+        <a href="https://ko-fi.com/filedownloadmanager" target="_blank" rel="noopener" class="nav-kofi-btn" aria-label="Support me on Ko-fi">
+          <span class="kofi-cup" aria-hidden="true">☕</span>
+          <span>Support me on Ko-fi</span>
+        </a>
         <button id="siteThemeToggle" class="theme-switch" type="button" aria-label="Toggle Light or Dark mode" title="Switch Light / Dark mode">
           <span id="siteThemeIcon">🌙</span>
           <span id="siteThemeLabel">Dark</span>
@@ -75,6 +74,10 @@
         <a href="https://github.com/filedownloadmanager/file-download-manager/releases/latest/download/FileDownloadManager-0.1.0-beta-setup.exe" class="btn btn-hero-primary" download>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 3.5L10.8 2.2v9.1H2V3.5zm9.9-1.5L22 .5v10.8H11.9V2zM2 12.6h8.8v9.1L2 20.4v-7.8zm9.9 0H22v10.9l-10.1-1.5v-9.4z"/></svg>
           Download for Windows (x64)
+        </a>
+        <a href="https://github.com/filedownloadmanager/file-download-manager/releases/latest/download/FileDownloadManager-0.1.0-beta-android.apk" class="btn btn-hero-glass" download>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.523 15.341a1 1 0 1 1 0-2 1 1 0 0 1 0 2m-11.046 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2m11.405-6.02l1.997-3.46a.416.416 0 0 0-.152-.567.416.416 0 0 0-.568.152l-2.022 3.504A11.87 11.87 0 0 0 12 7.826c-1.848 0-3.59.402-5.137 1.124L4.84 5.446a.416.416 0 0 0-.568-.152.416.416 0 0 0-.152.567l1.997 3.46C2.688 11.186.343 14.658 0 18.76h24c-.344-4.102-2.689-7.574-6.118-9.44"/></svg>
+          Download for Android (.apk)
         </a>
         <a href="#extension" class="btn btn-hero-glass">Get Browser Extension</a>
         <a href="premiere-pro.html" class="btn btn-hero-glass">Get Extension for Premiere Pro</a>
@@ -292,14 +295,28 @@
       </div>
     </section>
 
-    <!-- Browser Extension & Premiere Pro -->
+    <!-- Android App, Browser Extension & Premiere Pro -->
     <section id="extension" class="container">
       <div class="section-head">
         <span class="eyebrow">Ecosystem</span>
-        <h2>Seamless browser &amp; <span class="serif-accent-inline">editor workflow</span></h2>
-        <p>Capture streams right from your browser or send trimmed footage directly into Premiere Pro.</p>
+        <h2>Desktop, Android &amp; <span class="serif-accent-inline">editor workflow</span></h2>
+        <p>Take 16x speed everywhere—download on your phone, capture browser streams, or trim footage directly in Premiere Pro.</p>
       </div>
-      <div class="grid-2">
+      <div class="grid-3">
+        <div id="android" class="card">
+          <div class="card-icon">📱</div>
+          <h3>File Download Manager for Android</h3>
+          <p style="margin-bottom:14px;">
+            Clean native Android app with 16x parallel segment acceleration, instant YouTube Share-sheet quality picking,
+            and built-in browser cookies for Instagram &amp; Facebook.
+          </p>
+          <ul class="card-list">
+            <li>Share any video from YouTube to pick 4K / 1080p / MP3</li>
+            <li>Parallel Range segments + reliable pause &amp; resume</li>
+            <li>Apple-clean Light &amp; Dark interface, 100% free</li>
+          </ul>
+          <a href="https://github.com/filedownloadmanager/file-download-manager/releases/latest/download/FileDownloadManager-0.1.0-beta-android.apk" class="btn btn-primary" download>Download APK (Android)</a>
+        </div>
         <div class="card">
           <div class="card-icon">🌐</div>
           <h3>Browser Extension (Chrome, Edge, Brave, Firefox)</h3>
