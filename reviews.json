@@ -1,12 +1,24 @@
 {
-  "updatedAt": "2026-12-23T18:34:27.015Z",
-  "totalCount": 0,
+  "updatedAt": "2026-12-24T00:08:32.022Z",
+  "totalCount": 1,
   "maxHighlight": 15,
-  "averageRating": 0,
+  "averageRating": 5,
   "sources": {
-    "github": 0,
+    "github": 1,
     "chrome_web_store": 0
   },
   "chromeExtensionUrl": "",
-  "latest": []
+  "latest": [
+    {
+      "id": "gh-D_kwDOWUihgc4Asfd7",
+      "author": "Dram1x",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/195679214?v=4",
+      "rating": 5,
+      "text": "i like this app",
+      "source": "github",
+      "sourceLabel": "GitHub Discussions",
+      "url": "https://github.com/filedownloadmanager/filedownloadmanager.github.io/discussions/1",
+      "createdAt": "2026-12-24T00:07:58Z"
+    }
+  ]
 }
