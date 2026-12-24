@@ -16,6 +16,7 @@
     const fav = document.querySelector('link[rel="icon"]');
     if (fav) fav.setAttribute("href", contrastFav);
     document.querySelectorAll(".brand-logo, .hero-logo-img").forEach((img) => {
+      if (img.dataset.fixedLogo === "1") return;
       img.setAttribute("src", contrastLogo);
     });
   }
@@ -699,6 +700,54 @@
       });
   }
 
+  // Custom glass-select dropdown for Leave a Review stars
+  const revStarsSelect = document.getElementById("revStarsSelect");
+  const revStarsTrigger = document.getElementById("revStarsTrigger");
+  const revStarsInput = document.getElementById("revStars");
+  function setRevStarsValue(val) {
+    if (!revStarsSelect || !revStarsInput) return;
+    const strVal = String(val || "5");
+    revStarsInput.value = strVal;
+    revStarsSelect.dataset.value = strVal;
+    const opts = revStarsSelect.querySelectorAll(".glass-select-option");
+    let chosenHtml = "";
+    opts.forEach((opt) => {
+      const match = opt.dataset.value === strVal;
+      opt.classList.toggle("selected", match);
+      opt.setAttribute("aria-selected", match ? "true" : "false");
+      if (match) chosenHtml = opt.innerHTML;
+    });
+    const valSpan = revStarsTrigger?.querySelector(".glass-select-value");
+    if (valSpan && chosenHtml) valSpan.innerHTML = chosenHtml;
+  }
+  if (revStarsSelect && revStarsTrigger) {
+    revStarsTrigger.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      const willOpen = !revStarsSelect.classList.contains("open");
+      revStarsSelect.classList.toggle("open", willOpen);
+      revStarsTrigger.setAttribute("aria-expanded", willOpen ? "true" : "false");
+    });
+    revStarsSelect.querySelectorAll(".glass-select-option").forEach((opt) => {
+      opt.addEventListener("click", () => {
+        setRevStarsValue(opt.dataset.value);
+        revStarsSelect.classList.remove("open");
+        revStarsTrigger.setAttribute("aria-expanded", "false");
+      });
+    });
+    document.addEventListener("click", (ev) => {
+      if (!revStarsSelect.contains(ev.target)) {
+        revStarsSelect.classList.remove("open");
+        revStarsTrigger.setAttribute("aria-expanded", "false");
+      }
+    });
+    document.addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape" && revStarsSelect.classList.contains("open")) {
+        revStarsSelect.classList.remove("open");
+        revStarsTrigger.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
   // Review Form -> local instant preview + opens pre-filled GitHub Discussion
   const revForm = document.getElementById("reviewForm");
   const revStatus = document.getElementById("revStatus");
@@ -730,6 +779,7 @@
         revStatus.textContent = "Preview added above! Submit the opened GitHub Discussion tab to publish it for everyone.";
       }
       revForm.reset();
+      setRevStarsValue("5");
     });
   }
 
