@@ -14,7 +14,7 @@
     const contrastLogo = `${prefix}${dark ? "logo.png" : "logo-dark.png"}`;
     const contrastFav = `${prefix}${dark ? "favicon.ico" : "favicon-dark.ico"}`;
     const fav = document.querySelector('link[rel="icon"]');
-    if (fav) fav.setAttribute("href", contrastFav);
+    if (fav && fav.dataset.fixedIcon !== "1") fav.setAttribute("href", contrastFav);
     document.querySelectorAll(".brand-logo, .hero-logo-img").forEach((img) => {
       if (img.dataset.fixedLogo === "1") return;
       img.setAttribute("src", contrastLogo);
